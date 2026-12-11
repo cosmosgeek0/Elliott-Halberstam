@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. No new exponent of distribution for the ordinary primes is claimed.
+A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. No new exponent of distribution for the ordinary primes is claimed.
 \end{abstract}
 
 \section{Statement and scope}
@@ -251,6 +251,158 @@ For $k=3$, Heath-Brown's Theorem 2 \cite{heath} gives, for every $\e>0$, the bou
 
 Combining the three instances of Lemma~\ref{transfer} with \eqref{anchoridentity}, then subtracting the short part by Lemma~\ref{short}, proves Proposition~\ref{anchors}.
 
+\section{Testing the reverse implication}
+The polynomial identity in \eqref{anchoridentity}, after multiplying by $z+1$, holds for every complex $z$ by its validity at all positive integers. Its apparent singularity at $z=-1$ is removable after multiplication by $\log n$. In particular,
+\begin{equation}\label{reverse}
+ B_{-1}(n)=-R_y(n)\bigl(\Lambda(n)+\mu(n)\log n\bigr).
+\end{equation}
+For $n>1$ this follows from $d_{-1}=\mu$, $d_0(n)=0$ and $d'_0(n)\log n=\Lambda(n)$; at $n=1$ both sides vanish.
+
+The input \eqref{hyp} implies more than the derivative bound at zero. For the polynomial vector $F(z)=T_z$, use the same interpolation nodes and contour as in Lemma~\ref{interp} but evaluate at $w=-1$. The sum of the absolute Lagrange coefficients is bounded by $(6N)^{N-1}/(N-1)!\le40^N$, and the norm of the remainder is at most $2\cdot 2^{-N}M_F$ since $|w-z_j|\le3$ and $|\zeta-z_j|\ge6$. Selecting one shift by integration as before gives
+\[
+ \norm{F(-1)}\le N40^N\int_1^2\norm{F(z)}\,dz+2\cdot2^{-N}M_F.
+\]
+Taking $N$ a sufficiently large fixed multiple of $\ell$ and using Lemmas~\ref{short} and \ref{envelope}, the starred form of \eqref{hyp} implies $\E^*(B_{-1})\ll_A xL^{-A}$. Theorem~\ref{main}, the small-prime-power removal and \eqref{reverse} then give
+\begin{equation}\label{muconseq}
+ \E_{x,x^\theta}^*(R_y(n)\mu(n)\log n)\ll_A xL^{-A}.
+\end{equation}
+The same reasoning gives the endpoint analogue. This consequence is not a proof that the input is logically stronger than Elliott--Halberstam. In the opposite direction, Elliott--Halberstam does control the sufficiently long prime-variable portion (see below), but at a balanced factor of length about $\sqrt x$ its modulus range is much too short. Thus the reverse implication for \eqref{hyp} remains unproved. In particular, no assertion that the continuum hypothesis is easier than Elliott--Halberstam is justified by this interpolation argument. This motivates estimating the exact derivative rather than the full parameter family.
+
+\section{A prime-supported estimate beyond the square-root range}
+Write $U=x^u$. The following theorem gives an unconditional gain for a genuine von Mangoldt divisor convolution, in the same maximal seminorm as above.
+\begin{theorem}\label{balanced}
+Fix $1/2<\theta<12/23$. Choose $u>\theta$ sufficiently close to $\theta$ that
+\begin{equation}\label{margins}
+ \frac{5u}{3}<1,\quad \frac{13\theta}{10}+\frac{3u}{5}<1,
+ \quad \frac{13\theta}{12}+\frac{5u}{6}<1,\quad \theta+\frac u2<1.
+\end{equation}
+Such a choice exists for every stated $\theta$. For $Q\le x^\theta$ put
+\begin{align*}
+ F_U(n)&=R_y(n)\sum_{\substack{d\mid n\\1<d\le U,\ n/d>1}}\Lambda(d),\\
+ J_U(n)&=R_y(n)\sum_{\substack{p\mid n,\ p>U\\n/p>1}}\log p.
+\end{align*}
+Here and below $p$ denotes a prime. For every fixed $A>0$, uniformly in $Q$,
+\begin{align}
+ \E_{x,Q}^*(F_U)&\ll_{\theta,u,A}xL^{-A},\label{fu}\\
+ \E_{x,Q}^*(\Lambda+J_U)&\ll_{\theta,u,A}xL^{-A}.\label{lambdaJ}
+\end{align}
+In particular $|\E_{x,Q}^*(\Lambda)-\E_{x,Q}^*(J_U)|\ll_{\theta,u,A}xL^{-A}$, and the same statement holds in the endpoint seminorm. Since $u>1/2$, at most one prime contributes to $J_U(n)$ for $n\le x$. All composite terms remaining in this reduction thus have one prime factor larger than $x^u$ and a nontrivial rough cofactor smaller than $x^{1-u}$.
+\end{theorem}
+
+The proof uses the averaged prime-reciprocal bound of Fouvry and Shparlinski \cite[Theorem 5]{fs}. Their bound, not a new exponential-sum estimate here, is
+\begin{equation}\label{fs}
+ \sum_{r\sim R}\max_{(b,r)=1}
+ \left|\sum_{\substack{P<p\le2P\\(p,r)=1}}e(b\bar p/r)\right|
+ \ll_\e R^\e(R^{13/10}P^{3/5}+R^{13/12}P^{5/6})
+\end{equation}
+for $2\le P\le R^{3/2}$. We use $e(v)=\exp(2\pi i v)$ and a bar for an inverse modulo the specified denominator. The notation $r\sim R$ refers to $R<r\le 2R$; a change of dyadic endpoint convention is harmless. Crucially the theorem sums over integer moduli and allows a separate maximizing numerator for each denominator. The following transfer proves explicitly what is needed from it.
+
+\begin{lemma}\label{rectangle}
+For $x\ge 3$, $2\le U\le x$, $1\le Q\le x$, and any fixed interval $I\subseteq[2,U]$, define
+\[
+ f_s(n)=\sum_{\substack{pv s=n\\p\in I,\ v\ge1}}\log p\qquad(s\ge1\text{ an integer}).
+\]
+For $0<h<1$ and every $\e>0$, uniformly in $s,I$,
+\begin{align}
+ \E_{x,Q}^*(f_s)&\ll_\e x^\e h^{-1}\mathcal B(U,Q)+L^2(hx+Q),\label{scaled}\\
+ \mathcal B(U,Q)&=U^{5/3}+Q^{13/10}U^{3/5}+Q^{13/12}U^{5/6}+Q.\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+First consider a rectangle, with fixed prime interval $I$ and variable integer length $V\ge0$ (a real length means its integer part). If $(s,q)>1$ the reduced-class sum and its coprime mean both vanish. Otherwise let
+\[
+ A_{q,a}(V)=\sum_{\substack{p\in I\\(p,q)=1}}\log p
+ \sum_{v\le V}\one_{spv\equiv a\pmod q},\qquad
+ M_q(V)=\frac{\lfloor V\rfloor}{q}\sum_{\substack{p\in I\\(p,q)=1}}\log p.
+\]
+Fourier expansion of the count of $v$ in each residue modulo $q$ gives the coefficient
+\[
+ c_q(j)=q^{-1}\sum_{1\le v\le V}e(-jv/q),
+ \quad |c_q(j)|\ll1/\min(j,q-j)\quad(1\le j<q).
+\]
+The zero frequency equals $M_q(V)$; the others contain prime sums of $e(ja\bar s\bar p/q)$. Write $j=(q/r)b$, where $r\mid q$, $r>1$, and $(b,r)=1$. The sum of the absolute coefficient bounds for a fixed $r$ is $O((r/q)\log(2r))$. Changing $(p,q)=1$ to $(p,r)=1$ costs at most $\log q$ in the weighted prime sum, since all excluded primes divide $q$. Multiplication by $a\bar s$ permutes the units modulo $r$. Therefore, with
+\[
+ K_r(I)=\max_{(b,r)=1}\left|\sum_{\substack{p\in I\\(p,r)=1}}\log p\, e(b\bar p/r)\right|,
+\]
+we have, uniformly in $V$ and the reduced residue,
+\begin{equation}\label{freqgroup}
+ |A_{q,a}(V)-M_q(V)|\ll \sum_{\substack{r\mid q\\r>1}}\frac rq\log(2r)(K_r(I)+\log q).
+\end{equation}
+The actual coprime mean is the average of $A_{q,a}(V)$ over the reduced classes, so replacing $M_q(V)$ by that mean costs at most a factor two in this bound. There is no assumption that the zero Fourier frequency alone equals the coprime mean.
+
+For denominators $r\le 2U^{2/3}$ use $K_r(I)\le UL$. For larger denominators, group them into dyadic intervals with lower endpoint $R\ge U^{2/3}$. For any fixed prefix of primes up to a real $v\le U$, split into dyadic prime intervals and at most a bounded number of primes below four. The estimate \eqref{fs} applies to each interval, because its lower endpoint is at most $U\le R^{3/2}$. Differences of prefixes handle $I$, and partial summation introduces the weight $\log p$. To see that partial summation is legitimate even with the maximum over $b$, take the absolute value for each $b$, use the triangle inequality under the integral, then sum the resulting bounds over $r$. The estimates for each fixed prefix are uniform, so no maximum over prime endpoints has been inserted into \eqref{fs}. Summing the dyadic bounds gives
+\[
+ \sum_{2\le r\le Q}K_r(I)
+ \ll_\e x^\e\bigl(U^{5/3}+Q^{13/10}U^{3/5}+Q^{13/12}U^{5/6}+Q\bigr).
+\]
+Indeed a partial dyadic block of denominators is bounded by the corresponding full block of nonnegative terms. Finite logarithmic factors are absorbed by using a smaller positive exponent in \eqref{fs}. Summing \eqref{freqgroup} in $q$ introduces at most another logarithm from $\sum_{k\le Q/r}1/k$, on writing $q=kr$. The additive $\log q$ errors cost $O(QL^2)$ since $\sum_{q\le Q}\sum_{r\mid q}r/q\le Q\sum_{k\ge1}k^{-2}$. We have obtained a rectangle discrepancy bound $\ll_\e x^\e\mathcal B(U,Q)$ after the full modulus sum, uniformly even when $V$ is chosen separately for each modulus.
+
+To impose $spv\le t$, partition $I$ into $O(h^{-1}L)$ fixed intervals of multiplicative ratio at most $1+h$. In an interval with lower endpoint $w$, use the rectangle $v\le t/(sw)$. This includes the desired products and all excess products satisfy $t<n\le(1+h)t$. Each excess product receives total weight at most $\log n$: each prime counted divides $n$, and for each such prime there is only one $v$ at the given scale $s$. This is true also when summing over the grid intervals. Thus the excess contributes $O(L(hx/q+1))$ to the absolute discrepancy for any reduced residue and its mean, by the elementary count of integers in that interval. Its summed bound is $O(L^2(hx+Q))$. The rectangle errors add at most $O_\e(x^\e h^{-1}\mathcal B(U,Q))$, absorbing the logarithm with a smaller input exponent. Both estimates are uniform over $t\le x$ and over the choices of residues, proving \eqref{scaled}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{balanced}]
+Define a fixed positive margin
+\[
+ \nu=1-\max\{5u/3,13\theta/10+3u/5,13\theta/12+5u/6,\theta\}>0.
+\]
+With $h=x^{-\nu/4}$ and $\e=\nu/8$ in \eqref{scaled}, the first term is $O(x^{1-5\nu/8})$, and the other terms are $O(L^2(x^{1-\nu/4}+x^\theta))$. Thus, for example, $\E^*_{x,Q}(f_s)\ll_{\theta,u}x^{1-c}$ with $c=\nu/8$, uniformly in $s$ and $I$. The power-saving statement is for the uncut convolution at each scale, not yet the rough convolution.
+
+Use $I=(y,U]$, and let $P_y$ be the product of primes up to $y$. Apply the inclusion-exclusion construction of Lemma~\ref{rough} to the cofactor $m$: denote its signed truncation by $V(m)$ and its nonnegative error majorant by $W(m)$ (called $U(n)$ in that lemma). Thus $|R_y(m)-V(m)|\le W(m)$, all scale divisors $s\mid P_y$ used are at most $Y=y^{J+1}=x^{o(1)}$, and $\sum_{s\mid P_y,\,\omega(s)=J+1}1/s\le L^{-H}$. In the prime convolution, multiplying by $\one_{s\mid m}$ gives exactly $f_s(n)$. Consequently both the signed truncation $\sum_{pm=n,p\in I}\log p\,V(m)$ and the nonnegative majorant
+\[
+ g(n)=\sum_{pm=n,p\in I}\log p\,W(m)
+\]
+have maximal seminorm $O(x^{1-c+o(1)})$. For the latter the total mass also satisfies
+\[
+ \sum_{n\le x}g(n)\le x\sum_{p\le U}\frac{\log p}{p}
+ \sum_{\substack{s\mid P_y\\\omega(s)=J+1}}\frac1s\ll xL^{2-H}.
+\]
+Here even the harmonic sum over all integers suffices for the prime sum. The actual error is bounded pointwise by $g$; as in Lemma~\ref{transfer}, its seminorm is at most $\E^*(g)+2(\sum g(n))\sum_{q\le Q}\varphi(q)^{-1}$. Choose $H>A+5$. This avoids multiplying the roughness error mass by $Q$ and gives arbitrary logarithmic savings. Because $R_y(p)=1$ for $p\in I$ and $R_y(pm)=R_y(p)R_y(m)$, the resulting weight is the desired rough prime-divisor convolution, except for $m=1$. Removing that term costs $O(L(U(1+\log Q)+Q))$ by bounding the prime weight by $L$ on $n\le U$, a power saving. We have proved \eqref{fu} for prime divisors.
+
+For prime-power divisors $d=p^j\le U$, $j\ge2$, apply \eqref{roughpoint} to $m=n/d$ for each fixed $d$; if $(d,q)>1$ its contribution is zero. Removing $m=1$ costs $O(1)$ per modulus and divisor before weighting. Since $\sum_{d\le U}\Lambda(d)/d\ll L^2$ and the number of powers with $j\ge2$ is $O(\sqrt U L)$, the total seminorm of this part is
+\[
+ \ll_H xL^{3-H}+Q\sqrt U L^2 x^{o(1)}.
+\]
+The final inequality in \eqref{margins} ensures a power saving in the second term. This proves \eqref{fu} in full.
+
+It remains to control the proper prime-power divisors $p^j>U$, $j\ge2$. Fix an integer $K\ge2$ with $u(1-1/(K+1))>\theta$. For $2\le j\le K$, at a reduced residue and fixed cofactor $m\le x/U$ with $(m,q)=1$, the equation $p^j\equiv a\bar m\pmod q$ has at most $2j^{\omega(q)}\ll_{K,\e}q^\e$ unit roots. This uses the cyclic unit groups at odd prime powers, the two cyclic factors at powers of two, and the Chinese remainder theorem. Bounding the primes by all integer bases up to $(x/m)^{1/j}$ and their weight by $L$, and ignoring the roughness restriction for this upper bound, gives for each modulus a bound of
+\[
+ O_{K,\e}\left(Lq^\e\sum_{m\le x/U}\big((x/m)^{1/j}/q+1\big)\right).
+\]
+The coprime mean obeys the same bound by averaging over reduced residues. Summing moduli and $j$, this is $O_{K,\e}(x^\e L(xU^{-1/2}(1+\log Q)+Qx/U))$, a power saving for small fixed $\e>0$. For $j>K$, the total weight of all contributing terms is at most
+\[
+ x\sum_{\substack{p^j>U,\ p^j\le x\\j>K}}\frac{\log p}{p^j}
+ \ll xL^2 U^{-1+1/(K+1)}.
+\]
+Indeed for each $j$ the sum over integers greater than $U^{1/j}$ of their inverse $j$th powers is at most $U^{-1}+U^{-1+1/j}/(j-1)$ by a first-term and integral bound. There are $O(L)$ possible exponents. Even multiplication of this total mass by $2Q$ gives a power saving by the choice of $K$. If $G_U(n)$ denotes the rough weighted convolution of all these proper prime-power divisors larger than $U$, we have proved $\E^*(G_U)\ll x^{1-c'}$ for some $c'>0$ depending on the fixed parameters.
+
+Finally the exact divisor identity, including its case at $n=1$, gives
+\[
+ R_y(n)\log n=R_y(n)\Lambda(n)+F_U(n)+G_U(n)+J_U(n).
+\]
+The removal of small prime powers from $\Lambda$, \eqref{roughlog}, and the preceding estimates prove \eqref{lambdaJ}. The reverse triangle inequality for the seminorm proves the final assertion, with the endpoint version following directly from the same bound for the signed sum. Existence of $u$ in \eqref{margins} follows because at $u=\theta$ the strongest constraint is $(23/12)\theta<1$. For instance $\theta=0.51$, $u=0.53$ satisfy all four strict inequalities. All epsilon losses have been absorbed using fixed positive margins before taking the sum of the cutoff terms.
+\end{proof}
+
+\section{The residual long prime variable}
+Theorem~\ref{balanced} shows that in its range the original prime problem is equivalent, to arbitrary logarithmic accuracy in the stated norms, to the specific remaining estimate $\E^*(J_U)\ll_A xL^{-A}$. It does not establish this estimate. It also does not prove the full real-parameter hypothesis \eqref{hyp}. In particular it handles all balanced and moderately unbalanced prime-power divisor variables in $B'_0$, not all balanced generalized-divisor variables in $B_z$.
+
+For the reverse test, assume ordinary Elliott--Halberstam at all fixed exponents below one. It implies the starred version for $\Lambda$: transfer from prime counts by partial summation and the prime-power estimate below, then discretize the endpoint in intervals of length at most $x/L^B$ with $O(L^B)$ grid points. For a desired modulus exponent $\theta$, use a larger exponent $\theta'<1$ at endpoints above $x^\rho$, where $\rho\theta'>\theta$, and floor counts below that threshold. The error from moving any endpoint to a grid point is $O(L((x/L^B)/q+1))$ per modulus, using $\Lambda\le L$; its summed error is $O(xL^{2-B}+QL)$. Arbitrary logarithmic savings absorb the polynomial number of grid points. The starred form therefore follows by choosing $B$ and the input savings sufficiently large.
+
+In $J_U$, $p>U>Q$ and $m=n/p>1$; sum first over fixed rough $m\le x/U$. If $(m,q)>1$ that term vanishes, otherwise the prime residue is $a\bar m\pmod q$. The prime endpoint scale is $X=x/m\ge U$, with $Q\le X^{\theta'}$ for any fixed $\theta'>\theta/u$. The lower cutoff $p>U$ and the moving endpoint are covered by the starred prime estimate at $X$. Its cost for each $m$ is $O_B((x/m)L^{-B})$; the logarithms of $X$ and $x$ are comparable. Summing over $m$ costs at most a harmonic logarithm. This proves the asserted conditional long-prime estimate, but it is not a proof of the original continuum criterion in the reverse direction.
+
+\paragraph{A direct bilinear test.}
+Even for prime moduli, an unresolved estimate survives. On a dyadic rectangle with lengths $P,M$ and $PM\le x$, let $\alpha_p=\log p$ for the selected primes $p>U$ and zero otherwise, and $\beta_m=R_y(m)$ for selected $m>1$ and zero otherwise. Fix arbitrary reduced residues $a_q$ and coefficients $|\lambda_q|\le1$ for prime $q\sim R$. Character orthogonality expresses the centered sum exactly as
+\[
+ \sum_{\substack{q\sim R\\q\ \mathrm{prime}}}\frac{\lambda_q}{q-1}
+ \sum_{\chi\ne\chi_0}\overline{\chi(a_q)}
+ \left(\sum_p\alpha_p\chi(p)\right)
+ \left(\sum_m\beta_m\chi(m)\right).
+\]
+All the nonprincipal characters in this prime-modulus test are primitive. Cauchy--Schwarz and the multiplicative large sieve bound its absolute value by
+\[
+ \ll R^{-1}\sqrt{(P+R^2)(M+R^2)}\,\norm{\alpha}_2\norm{\beta}_2.
+\]
+For $R\asymp x^\theta$, $P M\asymp x$, this is of size at most $R\sqrt x L$ by elementary norm bounds, not a power saving beyond $\theta=1/2$. The same obstruction arises by expanding a Cauchy--Schwarz square over integer $p$: distinct prime moduli $q,q'$ impose the joint residue $p\equiv a_q\bar m\pmod q$, $p\equiv a_{q'}\bar m'\pmod {q'}$. When the cofactors are units these specify a unique residue modulo $qq'$; the two centered kernels have zero product average over a complete period by the Chinese remainder theorem. But $qq'\asymp R^2>x\ge P$, so the incomplete-period error $O(1)$ per pair is not summable with a useful saving by absolute values. Extending the prime sum to all integer positions in this square has also discarded the specific prime support. To improve on this requires cancellation in the incomplete-period terms, with the residues chosen independently, or another use of the prime support before this extension. Neither the character large sieve nor the prime-reciprocal estimate used for the shorter variable supplies that cancellation. The long variable can extend to $x/y=x^{1-o(1)}$; substituting such a length for $U$ in \eqref{scaled} fails the strict inequalities \eqref{margins}. This is a failure of these bounds, not a lower bound for the genuine discrepancy or an impossibility theorem.
+
 \section{Passage to primes and the remaining gap}
 \paragraph{Prime powers and the required centering.}
 Let $f_p(n)=\one_{n\text{ prime}}\log n$. For any fixed $\theta<1$, the contribution from $\Lambda-f_p$ satisfies $\E^*_{x,x^\theta}(\Lambda-f_p)\ll_\theta x^{1-c}$ for some $c>0$. Here are details to avoid a loss of $Q$ on the square powers. Fix $K\ge2$ such that $\theta+1/(K+1)<1$. The weights for powers of exponent $k>K$ have total $O(x^{1/(K+1)}L^2)$, which remains a power saving after multiplication by $2Q$. For a fixed exponent $2\le k\le K$, the number of unit roots of $b^k=a\pmod q$ is at most $2k^{\omega(q)}\ll_{k,\e}q^\e$. The first bound follows from the cyclic unit groups at odd prime powers, the at-most-two cyclic factors of the unit group at powers of two (one factor of order at most two), and the Chinese remainder theorem. Consequently the absolute discrepancy from these weights is at most $O_{k,\e}(Lq^\e(x^{1/k}/q+1))$ per modulus: bound the progression sum by counting all possible integer bases and bound the coprime mean by the maximum of those progression sums. Summing gives $O_{K,\e}(L x^\e(x^{1/2}(1+L)+Q))$, a power saving for small fixed $\e$.
@@ -260,9 +412,9 @@ Under \eqref{hyp} and Theorem~\ref{main}, $\E^*(f_p)$ has arbitrary logarithmic 
 If only the endpoint form of \eqref{hyp} is assumed for every fixed $\theta<1$, Theorem~\ref{main} yields endpoint estimates for $\Lambda$ at every such exponent. For a requested exponent $\theta$, choose $\theta'\in(\theta,1)$ and $\rho<1$ with $\rho\theta'>\theta$. At $x^\rho\le t\le x$ the endpoint estimate at scale $t$ with modulus exponent $\theta'$ applies to the same $Q\le x^\theta$. At smaller endpoints the elementary bound $\E_{t,Q}(f_p)\ll L(t(1+L)+Q)$ follows from floor counts and $f_p\le L$. Subtract prime powers using the preceding starred bound, and integrate the endpoint estimates over $t$ in partial summation (sum over moduli and maximize each residue using the triangle inequality inside the integral). This again proves the prime-count statement for $\theta$. No claim of a starred estimate from endpoint estimates is needed.
 
 \paragraph{The exact unresolved estimate.}
-The two unconditional anchors in Proposition~\ref{anchors} are insufficient for Lemma~\ref{interp}. As a check on the analytic inference alone, the scalar polynomial $F(z)=x z(z-1)(z-2)$ vanishes at $0,1,2$ and obeys the complex envelope of Lemma~\ref{envelope}, but $F'(0)=2x$. This is not an arithmetic counterexample or a surrogate prime sequence; it rules out an interpolation argument using only those bounds. A continuum estimate such as \eqref{hyp}, or estimates at the growing number of nodes of Theorem~\ref{main}, is genuinely needed for this method. The tail in \eqref{tail} includes balanced products $d,m\asymp\sqrt{x}$ once $\theta>1/2$ and $x$ is large. The elementary floor-count treatment of the short factor does not control this region. Existing estimates for divisor functions or primes that fix a residue or restrict the moduli cannot automatically supply \eqref{hyp}, whose maximum and sum are unrestricted. See, for instance, the distinctions in \cite{fkm,maynard}. 
+The two unconditional anchors in Proposition~\ref{anchors} are insufficient for Lemma~\ref{interp}. As a check on the analytic inference alone, the scalar polynomial $F(z)=x z(z-1)(z-2)$ vanishes at $0,1,2$ and obeys the complex envelope of Lemma~\ref{envelope}, but $F'(0)=2x$. This is not an arithmetic counterexample or a surrogate prime sequence; it rules out an interpolation argument using only those bounds. A continuum estimate such as \eqref{hyp}, or estimates at the growing number of nodes of Theorem~\ref{main}, is genuinely needed for this method. The tail in \eqref{tail} includes balanced products $d,m\asymp\sqrt{x}$ once $\theta>1/2$ and $x$ is large. The elementary floor-count treatment of the short factor does not control this region. Theorem~\ref{balanced} handles its prime-power divisor contribution in the derivative at zero for $\theta<12/23$, leaving the long-prime convolution, not the entire balanced real-parameter family. Existing estimates for divisor functions or primes that fix a residue or restrict the moduli cannot automatically supply \eqref{hyp}, whose maximum and sum are unrestricted. See, for instance, the distinctions in \cite{fkm,maynard}. 
 
-The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The most direct next step on this route would be an averaged positive-real-parameter estimate for the centered long-factor sum, not an extrapolation from isolated integer values.
+The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck is the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown.
 
 \paragraph{AI assistance.} This note was developed, written, and internally checked with substantial ChatGPT assistance. It has not undergone independent expert peer review. The listed addresses are contacts only.
 
@@ -274,5 +426,6 @@ The derivative identity and the complex interpolation ingredients are standard i
 \bibitem{maynard} J. Maynard, Primes in arithmetic progressions to large moduli III: Uniform residue classes, \href{https://arxiv.org/abs/2006.08250}{arXiv:2006.08250}.
 \bibitem{nguyen} D. T. Nguyen, Generalized divisor functions in arithmetic progressions: I, \emph{J. Number Theory} 227 (2021), 30--93. \href{https://doi.org/10.1016/j.jnt.2021.03.021}{doi:10.1016/j.jnt.2021.03.021}.
 \bibitem{mastro} D. Mastrostefano, A lower bound for the variance of generalized divisor functions in arithmetic progressions, \emph{Ramanujan J.} 57 (2022), 623--695. \href{https://doi.org/10.1007/s11139-020-00374-8}{doi:10.1007/s11139-020-00374-8}.
+\bibitem{fs} É. Fouvry and I. E. Shparlinski, On a ternary quadratic form over primes, \emph{Acta Arith.} 150 (2011), 285--314, Theorem 5. \href{https://www.imo.universite-paris-saclay.fr/~etienne.fouvry/Fou-Shpar-Ternary-form.pdf}{Author's manuscript}.
 \end{thebibliography}
 \end{document}
