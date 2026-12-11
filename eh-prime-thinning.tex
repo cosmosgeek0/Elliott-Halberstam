@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,pdftitle={A prime-supported thinning obstruction to maximal residue-class equidistribution}]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Qset}{\mathcal Q}
+\newcommand{\wt}{\widetilde}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ph}{\varphi}
+\title{A prime-supported thinning obstruction to\texorpdfstring{\\}{ }maximal residue-class equidistribution}
+\author{\small\texttt{admin@cosmosgeek.org}\\\small\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $1/2\le\beta<1$ we construct a fixed subset of the primes of relative density one which retains the full logarithmically reduced Bombieri--Vinogradov range, but fails the maximal-residue Elliott--Halberstam estimate at every exponent above $\beta$. The construction deletes one independently selected reduced residue class for each prime modulus in a large dyadic range, on each dyadic block of primes. Uniform concentration estimates compare the resulting counts with a locally rescaled prime indicator in all other moduli. The perturbation has power-saving aggregate error uniformly over polynomially bounded fixed integer residues and all fixed-power ranges of moduli, but a large maximal-residue error of its own. Its residue-averaged second moment is at most the natural Barban--Davenport--Halberstam scale on blocks and at cumulative dyadic endpoints between the square root and the endpoint. Both ordinary and logarithmically weighted prime counts are treated. An elementary collision-removal criterion also isolates the distinct-index centered correlation needed in a higher-moment approach to the full primes. The example isolates a limitation of transferring estimates to a maximum over independently chosen residues; it is not a counterexample for the complete set of primes and does not improve their known level of distribution.
+\end{abstract}
+
+\section{Setting and statements}
+For a real sequence $h$ of finite support (or truncated at $y$), let
+\[
+ \D_h(y;r,a)=\sum_{\substack{n\le y\\n\equiv a\pmod r}}h(n)
+ -\frac{1}{\ph(r)}\sum_{n\le y}h(n),\qquad (a,r)=1.
+\]
+For $r=1$ there is just one residue. We use the total-mass center, as in the current MathDB statement \cite{mathdb}; the construction and bounds below explicitly include this center. Write $\mathcal M_h(y,R)=\sum_{r\le R}\max_{(a,r)=1}|\D_h(y;r,a)|$.
+The modern Elliott--Halberstam conjecture is $\mathcal M_{\one_{\rm prime}}(x,x^\theta)\ll_{A,\theta}x(\log x)^{-A}$ for every $0<\theta<1$ and $A>0$ \cite{EH,Maynard}. The stronger logarithmic-endpoint variants encounter the Friedlander--Granville obstruction \cite{FG}. We consider fixed exponents only.
+
+Bombieri--Vinogradov \cite{Bombieri,Maynard} gives the unrestricted exponent $1/2$ up to logarithmic losses. Maynard's Theorems 1.1--1.3 \cite{Maynard} go beyond it with constraints on modulus factorization, residue selection, error size or a prime minorant. Pascadi's Theorem 1.3 \cite{Pascadi} gives $5/8-\varepsilon$ for a fixed residue with triply well-factorable weights, and $3/5-\varepsilon$ with the specified upper-bound linear-sieve weights. Stadlmann \cite{Stadlmann} treats smooth moduli. Kandhil, Languasco and Moree \cite[Corollary 5]{KLM} obtain the full fixed-power conjecture assuming GRH and their Conjecture 2 on pair correlation. These are not unconditional estimates for arbitrary moduli and independently selected reduced residues.
+
+Random deletion of a residue class for each prime is an established device: Banks, Ford and Tao \cite{BFT} use it to construct a model on the integers and study prime gaps. The present construction uses large prime moduli on each dyadic block of the actual primes and measures a different phenomenon. Granville and Soundararajan \cite{GS} give a general framework for limitations of equidistribution, including Maier-type oscillation results for the actual primes. Maynard \cite{MaynardSubsets} also studies distribution hypotheses for subsets of primes. We do not claim novelty for random sieving, or for equidistribution obstructions in general. The result below is the joint quantitative statement for this prime-supported perturbation. Throughout, implied constants may depend on the fixed $\beta\in[1/2,1)$; constants in asymptotic consequences can also depend on the displayed fixed parameters. All logarithms are natural.
+
+\begin{theorem}[Single-block construction]\label{thm:block}
+Let $B$ be sufficiently large, $Q=B^\beta$, and $\Qset$ be the primes in $[Q,2Q]$. Put $I=(B/2,B]$. There are reduced residues $c_q\pmod q$ for $q\in\Qset$ such that, for
+\[
+ f(p)=\one_{p\in I}\one_{p\,\rm prime}\prod_{q\in\Qset}\one_{p\not\equiv c_q\pmod q},\qquad
+ \nu=\prod_{q\in\Qset}\left(1-\frac1{q-1}\right),
+\]
+with $f(n)=0$ for all nonprimes, the following hold simultaneously. For either $b(p)=1$ or $b(p)=\log p/\log B$, write $P_b(y;r,a)$ for the sum of $b(p)$ over primes $p\in I$, $p\le y$, $p\equiv a\pmod r$, and $F_b$ for the same sum restricted to $f(p)=1$. Write $P_b(y),F_b(y)$ for the corresponding totals. Set $Z_b=F_b-\nu P_b$ (both progression and total versions) and
+\[
+ H_b(y;r,a)=Z_b(y;r,a)-Z_b(y)/\ph(r),\quad
+ U_B(r)=\log B\left(\sqrt{B/r}+\frac{B}{r\sqrt Q}\right).
+\]
+\begin{enumerate}
+\item $1-\nu\ll1/\log B$, and for every $y\in[B/2,B]$, $1\le r\le B$, and every reduced $a\pmod r$,
+\begin{equation}\label{eq:local}
+ F_b(y;r,a)=\nu_{r,a}P_b(y;r,a)+O(U_B(r)),
+\end{equation}
+where $\nu_{r,a}=\nu$ if no member of $\Qset$ divides $r$; otherwise there is exactly one such member $q$, and
+\[
+ \nu_{r,a}=\begin{cases}0,&a\equiv c_q\pmod q,\\
+ \nu/(1-1/(q-1)),&a\not\equiv c_q\pmod q.
+ \end{cases}
+\]
+The zero case is exact, with no error. In particular $F_b(B)\gg B/\log B$ and $\sum_{p\in I}(1-f(p))\one_{p\,\rm prime}\ll B/\log^2 B$.
+\item Uniformly for all $1\le R\le B$ and $y\in[B/2,B]$,
+\begin{align}
+ \sum_{\substack{r\le R\\q\nmid r\ (q\in\Qset)}}\max_{(a,r)=1}|H_b(y;r,a)|
+ &\ll (\log B)^2\left(\sqrt{BR}+B/\sqrt Q\right),\label{eq:max}\\
+ \max_{|a|\le \exp((\log B)^2)}\ \sum_{\substack{r\le R\\(a,r)=1}}|H_b(y;r,a)|
+ &\ll (\log B)^3\left(\sqrt{BR}+B/\sqrt Q\right).\label{eq:fixed}
+\end{align}
+The maximum in \eqref{eq:fixed} is over integers $a$, not over independently chosen residues.
+\item For all $\sqrt B\le R\le B$,
+\begin{equation}\label{eq:l2}
+ \sum_{r\le R}\sum_{(a,r)=1\bmod r}|H_b(B;r,a)|^2\ll \frac{BR}{\log B}.
+\end{equation}
+For the actual weight $\log p$ instead of $\log p/\log B$, the right side is $O(BR\log B)$.
+\item In contrast, the maximal discrepancy of the retained primes satisfies
+\begin{equation}\label{eq:hole}
+ \sum_{q\in\Qset}\max_{(a,q)=1}\left|F_b(B;q,a)-\frac{F_b(B)}{\ph(q)}\right|
+ \gg \frac{B}{(\log B)^2}.
+\end{equation}
+Moreover the perturbation itself has a large defect:
+\begin{equation}\label{eq:holeH}
+ \sum_{q\in\Qset}|H_b(B;q,c_q)|\gg \frac{B}{(\log B)^2}.
+\end{equation}
+For the actual weight $\log p$ both lower bounds are $\gg B/\log B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[A fixed set of primes]\label{thm:global}
+For each $\beta\in[1/2,1)$ there exist a single subset $\mathcal S$ of the primes and a sequence $g(p)=\nu_j$ on primes $2^{j-1}<p\le2^j$, with $0<\nu_j\le1$ and $1-\nu_j\ll1/j$ for $j\ge1$, and $g(n)=0$ otherwise. Let $f_{\mathcal S}=\one_{\mathcal S}$. For both $w(p)=1$ and $w(p)=\log p$ (and $w(n)=0$ on nonprimes), put $h=w(f_{\mathcal S}-g)$. Then:
+\begin{enumerate}
+\item $\pi(x)-\#\{p\le x:p\in\mathcal S\}\ll x/(\log x)^2$.
+\item For every fixed $0<\alpha<\beta$ there is $\delta>0$ such that $\mathcal M_h(x,x^\alpha)\ll x^{1-\delta}$ for all $x\ge2$.
+\item For every fixed $0<\theta<1$ and $C>0$, there is $\delta>0$ such that for all $x\ge2$,
+\begin{equation}\label{eq:globalfixed}
+ \max_{|a|\le x^C}\sum_{\substack{r\le x^\theta\\(a,r)=1}}|\D_h(x;r,a)|\ll_{\beta,\theta,C} x^{1-\delta}.
+\end{equation}
+\item Unconditionally, for every $A>0$ there exists $K=K(\beta,A)>0$ such that for all sufficiently large $x$,
+\begin{equation}\label{eq:bv}
+ \mathcal M_{w f_{\mathcal S}}\bigl(x,x^{1/2}(\log x)^{-K}\bigr)\ll_{\beta,A} x(\log x)^{-A}.
+\end{equation}
+In particular this holds with every fixed exponent $0<\alpha<1/2$ in place of the logarithmically reduced square root (with constants also depending on $\alpha$).
+\item For all sufficiently large dyadic endpoints $x=2^j$ and $\sqrt x\le R\le x$,
+\begin{equation}\label{eq:globall2}
+ \sum_{r\le R}\sum_{(a,r)=1\bmod r}|\D_h(x;r,a)|^2
+ \ll_\beta \begin{cases}xR/\log x,&w(p)=1,\\ xR\log x,&w(p)=\log p.\end{cases}
+\end{equation}
+This is a bound for the cumulative perturbation, not for the discrepancy of the complete or retained primes.
+\item For every $\beta<\theta<1$, each of the following lower bounds holds for arbitrarily large $x$:
+\begin{equation}\label{eq:fail}
+ \mathcal M_{f_{\mathcal S}}(x,x^\theta)\gg x(\log x)^{-2},\qquad
+ \mathcal M_{(\log)f_{\mathcal S}}(x,x^\theta)\gg x(\log x)^{-1}.
+\end{equation}
+The same two lower bounds hold with $f_{\mathcal S}$ replaced by $f_{\mathcal S}-g$ (and its logarithmically weighted version). Each of the four lower bounds holds on an unbounded sequence; their sequences need not coincide.
+\end{enumerate}
+\end{theorem}
+
+The comparison in Theorem~\ref{thm:global} is to the locally scaled prime indicator, not to an unconditionally equidistributed reference at arbitrary moduli. No unconditional fixed-residue distribution theorem for all primes beyond its known ranges is asserted.
+
+\section{Proof of the block construction}
+We first record an elementary concentration estimate, a bounded-increment martingale argument of Bernstein--Freedman type \cite{Freedman}.
+\begin{lemma}\label{lem:bern}
+Suppose a real martingale with initial value zero has differences $d_i$ satisfying $|d_i|\le L$ and $\sum_i\EE(d_i^2\mid\mathcal F_{i-1})\le V$ almost surely, with deterministic $L,V>0$. Then for $t>0$,
+\[
+ \PP\{|\textstyle\sum_i d_i|\ge t\}\le 2\exp\{-t^2/(4(V+Lt))\}.
+\]
+\end{lemma}
+\begin{proof}
+For $|u|\le1$, $e^u\le1+u+u^2$ by its series. For $0<s\le1/L$, the conditional exponential moment is at most $\exp(s^2\EE(d_i^2\mid\mathcal F_{i-1}))$. Iterating the resulting exponential supermartingale gives $\EE e^{s\sum_i d_i}\le e^{s^2V}$. Take $s=t/(2(V+Lt))$ and apply Markov's inequality to both signs.
+\end{proof}
+
+Select the $c_q$ independently and uniformly among the $q-1$ nonzero classes. The prime number theorem gives $\#\Qset\asymp Q/\log B$, $\#\{p\in I\}\asymp B/\log B$ and
+\begin{equation}\label{eq:recip}
+ \sum_{q\in\Qset}(q-1)^{-1}\ll(\log B)^{-1},\qquad
+ \sum_{q\in\Qset}q^{-2}\ll(Q\log B)^{-1}.
+\end{equation}
+Thus $1-\nu\le\sum_{q\in\Qset}(q-1)^{-1}$. For large $B$, $Q^2\ge B$ and $2Q<B/2$. Every prime in $I$ is nonzero modulo every $q\in\Qset$. The product of two \emph{distinct} primes in $[Q,2Q]$ strictly exceeds $B$ even at $Q=\sqrt B$, so at most one $q\in\Qset$ divides any $r\le B$. A power of that prime is harmless: we omit its single deletion choice, not a choice for each power.
+
+Fix $r,a,y,b$ as in the statement. Let $S$ denote the corresponding set of primes in the progression (before deletion), so $|S|\le1+B/r$. Omit from the deletion process the unique $q\mid r$ in $\Qset$ if it exists. Let $Y$ be the surviving weighted count with the omitted choice not applied. Its expectation is $P_b(y;r,a)$ multiplied by the product of the survival factors for the included choices.
+
+Expose the included choices in any deterministic order and form the Doob martingale of $Y$. Conditional on earlier choices, the next conditional expectation as a function of $c_q=z$ has the form $K-J(z)$, where $J(z)$ is a sum of weights in $[0,1]$ over surviving points of $S$ in the class $z$; the weights include the survival probabilities for the unexposed choices. By the Chinese remainder theorem, since $q\nmid r$, any two such points differ by a multiple of $rq$. Consequently, with $L=1+B/(rQ)$,
+\[
+ 0\le J(z)\le L,\qquad \sum_{z=1}^{q-1}J(z)\le |S|.
+\]
+The martingale difference is $-J(c_q)+\EE(J(c_q)\mid\mathcal F_{i-1})$; its absolute value is at most $L$ and its conditional variance is at most $L|S|/(q-1)$. In particular the sum of conditional variances is $O(L|S|)$, and in fact $O(L|S|/\log B)$ by \eqref{eq:recip}. Lemma~\ref{lem:bern} implies, with failure probability $O(B^{-10})$ for a sufficiently large absolute constant in the threshold,
+\[
+ |Y-\EE Y|\ll \log B\big(\sqrt{L|S|}+L\big)\ll U_B(r).
+\]
+The second inequality uses $1\le r\le B$, so $L\le 1+B/(rQ)$ and $|S|\le2B/r$. If $S$ is empty the claim holds without probability. There are $O(B^3)$ choices of integer cutoff and reduced progression with $r\le B$; real cutoffs reduce to integer ones. Taking the union bound for both weights shows that these estimates hold simultaneously with probability $1-O(B^{-7})$. Restoring the omitted choice either annihilates $Y$ exactly or leaves it unchanged; this proves \eqref{eq:local}. Taking $r=1$ also gives $|Z_b(y)|\ll U_B(1)$, in particular the assertions about density and total mass by the prime number theorem.
+
+For subsequent summations, we use $\sum_{r\le R}1/\ph(r)\ll\log(2R)$. Indeed $r/\ph(r)=\sum_{d\mid r}\mu^2(d)/\ph(d)$, and $\sum_d\mu^2(d)/(d\ph(d))$ is bounded by the convergent Euler product $\prod_p(1+1/(p(p-1)))$. The bounds $\sum_{r\le R}r^{-1/2}\ll\sqrt R$ and $\sum_{r\le R}r^{-1}\ll\log(2R)$ now give \eqref{eq:max} from \eqref{eq:local} and the bound for the total.
+
+For \eqref{eq:fixed} define $N(a)=\#\{q\in\Qset:c_q\equiv a\pmod q\}$. Even when $q\mid a$, the probability of this event is at most $1/(q-1)$. Independence yields $\EE e^{N(a)}\le\exp((e-1)\sum_q1/(q-1))\ll1$. Another union bound shows that with probability $1-o(1)$,
+\begin{equation}\label{eq:hits}
+ N(a)\le 10(\log B)^2\quad (|a|\le\exp((\log B)^2),\ a\in\mathbb Z).
+\end{equation}
+For a modulus divisible by a selected $q$ but a residue not matching $c_q$, the extra bias in \eqref{eq:local} is $O(B/(rQ))$, since $P_b(y;r,a)\le2B/r$. For a matching residue its size is at most $2B/r$. The sum of the latter biases for any fixed $a$ is at most
+\[
+ 2B\sum_{\substack{q\in\Qset\\c_q\equiv a\ (q)}}\frac1q\sum_{m\le R/q}\frac1m
+ \ll \frac{B}{Q}(\log B)^3
+\]
+by \eqref{eq:hits}. The other biases sum to $O((B/Q)\log B)$ even without restricting to divisible moduli. Adding these to the concentration and centering terms proves \eqref{eq:fixed}.
+
+\subsection*{Residue-averaged second moment}
+For the expectation argument here, expose \emph{all} the deletion choices in the same martingale. There is no dependence of the unconditional mean on $a$ beyond $P_b$ itself: $\EE F_b=\nu P_b$. If one $q\mid r$, the corresponding $J$ can have maximum $|S|$ rather than $L$. Orthogonality of martingale differences and the same conditional variance calculation thus give
+\[
+ \EE|Z_b(B;r,a)|^2\ll \frac{L|S|}{\log B}
+       +\one_{\exists q\in\Qset:q\mid r}\frac{|S|^2}{Q}.
+\]
+Here and below, an indicator of a quantified statement is either zero or one. Summing over reduced $a$ uses $\sum_a|S|\le P_1(B)\ll B/\log B$ and $\max_a|S|\le2B/r$. Hence, uniformly for $R\le B$,
+\begin{align*}
+ \EE\sum_{r\le R}\sum_{(a,r)=1\bmod r}|Z_b(B;r,a)|^2
+ &\ll \frac{B}{(\log B)^2}\sum_{r\le R}\left(1+\frac{B}{rQ}\right)
+  +\frac{B^2}{Q\log B}\sum_{q\in\Qset}\sum_{\substack{r\le R\\q\mid r}}\frac1r\\
+ &\ll \frac{BR}{(\log B)^2}+\frac{B^2}{Q\log B}.
+\end{align*}
+For the last bound, $\sum_{q\in\Qset}q^{-1}\log B\ll1$. At $r=1$ the variance is $O((B+B^2/Q)/(\log B)^2)$. Since centering contributes at most twice this variance times $\sum_{r\le R}1/\ph(r)$, we obtain
+\begin{equation}\label{eq:expect}
+ \EE\sum_{r\le R}\sum_{(a,r)=1\bmod r}|H_b(B;r,a)|^2
+ \ll \frac{BR}{(\log B)^2}+\frac{B^2}{Q\log B}.
+\end{equation}
+For an independent check of the exceptional term, write $X_p$ for the survival indicator, $s_q=1-1/(q-1)$, and note that $\EE X_p=\nu$. For distinct $p,p'\in I$ the joint survival factor at $q$ is $s_q$ if $q\mid p-p'$ and $1-2/(q-1)\le s_q^2$ otherwise. At most one selected prime divides the nonzero difference $p-p'$ since $|p-p'|<B\le Q^2$. Hence the covariance is nonpositive if there is no such prime, and otherwise is at most $\nu^2/(q-2)$. Also $\operatorname{Var}X_p\le 1-\nu$. For $S$ in a progression modulo $r$, the number of ordered distinct pairs in $S$ with $q\mid p-p'$ is at most $2|S|B/(rq)$ when $q\nmid r$, by spacing, and at most $|S|^2$ when $q\mid r$. Expanding the variance of $\sum_{p\in S} b(p)X_p$ and using $0\le b(p)\le1$ therefore reproduces the preceding bound for $\EE|Z_b|^2$, with no independence assumption on survival of individual primes.
+
+Apply Markov's inequality at the powers of two in $[\sqrt B,B]$ and at $B$, for both weights, with threshold $K BR/\log B$. By \eqref{eq:expect} each failure probability is
+\[
+ \ll K^{-1}\left(\frac1{\log B}+\frac{B}{QR}\right).
+\]
+The sum of the first terms over the $O(\log B)$ thresholds is bounded, and the sum of $B/(QR)$ is $O(B/(Q\sqrt B))=O(1)$ by geometric summation. This last summation, rather than bounding every term by its worst value, is needed at $\beta=1/2$. Thus $K$ can be fixed sufficiently large that the union of failures has probability less than $1/4$. Monotonicity extends the bound to every $R\in[\sqrt B,B]$ by passing to a threshold at most $2R$. It remains to ensure that the perturbation itself has a large defect. Define the random variable
+\[
+ V_0=\sum_{q\in\Qset}P_1(B;q,c_q).
+\]
+The summands are independent functions of the individual $c_q$ (unlike the final survival indicators). All block primes are reduced modulo $q$, so $\EE V_0=P_1(B)\sum_{q\in\Qset}(q-1)^{-1}\asymp B/(\log B)^2$. Each summand lies in $[0,2B/Q]$. Independence gives $\operatorname{Var}V_0\le (2B/Q)\EE V_0$. Chebyshev's inequality thus gives
+\[
+ \PP\{V_0<\tfrac12\EE V_0\}\ll (\log B)^2/Q=o(1).
+\]
+On this event's complement, the same lower bound holds for the sum of $P_b(B;q,c_q)$ with normalized log weights, since $b(p)\ge1/2$ on the block for large $B$.
+
+Intersect this event with the earlier concentration and fixed-residue events (total failure $o(1)$) and the second-moment event (failure less than $1/4$). The intersection is nonempty; select one outcome. This proves \eqref{eq:l2}. Multiplying the normalized log-weight error by $\log B$ proves the claimed actual log-weight bound.
+
+Finally, $F_b(B;q,c_q)=0$ and $F_b(B)\gg B/\log B$. Each selected reduced residue contributes $\gg B/(Q\log B)$; the prime number theorem gives $\#\Qset\gg Q/\log B$. This proves \eqref{eq:hole}. To prove \eqref{eq:holeH}, use $Z_b(B;q,c_q)=-\nu P_b(B;q,c_q)$ to get
+\[
+ \sum_{q\in\Qset}|H_b(B;q,c_q)|
+ \ge \nu\sum_{q\in\Qset}P_b(B;q,c_q)
+       -|Z_b(B)|\sum_{q\in\Qset}\frac1{q-1}.
+\]
+The first term is $\gg B/(\log B)^2$. The last term is $O(\sqrt B+B/\sqrt Q)=o(B/(\log B)^2)$ by the uniform bound at $r=1$. This proves the defect of the signed perturbation without assuming any equidistribution of the original primes at moduli near $Q$. Theorem~\ref{thm:block} is proved.
+
+\section{A single infinite subset and recombination}
+Choose a valid outcome separately for each dyadic block $B=2^j$ sufficiently large, using Theorem~\ref{thm:block}; on the finitely many early blocks retain all primes and set $\nu_j=1$. For definiteness one can take the lexicographically first residue list satisfying the asserted bounds with constants fixed as in the proof. This defines a single set $\mathcal S$, not a new set depending on the final cutoff. Define $g$ as in Theorem~\ref{thm:global}. For $x$ real the decomposition into full dyadic blocks and at most one final partial block is exact, and all block endpoints $B$ satisfy $B\le2x$. The mass bound follows by summing $O(B/\log^2 B)$ over the blocks, splitting at $B=\sqrt x$ if necessary.
+
+For clarity, we give explicit recombination estimates. With either weight $w$, the contribution from a single block with endpoint $B$ to any maximal sum over $r\le R$ is trivially
+\begin{equation}\label{eq:trivial}
+ \ll \log(2B)\big(B\log(2R)+R\big).
+\end{equation}
+Indeed a progression contains at most $1+B/r$ integers in the block and the total mass is at most $B\log(2B)$. This applies both to the signed difference $w(f_{\mathcal S}-g)$ and to $wg$. For the normalized weights, omit the factor $\log(2B)$. When invoking \eqref{eq:max} or \eqref{eq:fixed}, if $R>B$ the extra moduli $B<r\le R$ contribute at most $O(\log(2B)(R+B\log(2R)))$, which is $O(R(\log(2x))^2)$ for $R\le x$, since then $B<R$. The formula also covers $r=1$ and the small blocks.
+
+For any $1\le R\le x$, split at $B\le (2R)^{1/\beta}$. The sum of \eqref{eq:trivial} on these blocks is $O((R^{1/\beta}+R)(\log(2x))^3)$. For the remaining blocks, no selected prime $q$ divides any $r\le R$ since $q\ge B^\beta>R$, and $R\le B$. Apply \eqref{eq:max} multiplied by at most $\log B$ for the log weight. Geometric summation over $B$ gives, for both weights,
+\[
+ \mathcal M_h(x,R)\ll (\log(2x))^4
+ \left(R^{1/\beta}+R+\sqrt{xR}+x^{1-\beta/2}\right).
+\]
+For $R=x^\alpha$, $0<\alpha<\beta$, all four exponents are strictly below one, proving part 2 of Theorem~\ref{thm:global} with any sufficiently small positive $\delta$. The displayed general bound also applies at logarithmically reduced square-root ranges.
+
+For a fixed integer $a$ with $|a|\le x^C$, split instead at $B=\sqrt x$. The earlier blocks give $O((\sqrt x+R)(\log(2x))^3)$ by \eqref{eq:trivial}. For all remaining blocks, when $x$ is sufficiently large in terms of $C$, $x^C\le\exp((\log B)^2)$. Apply \eqref{eq:fixed} at $R\wedge B$ and the preceding bound for additional moduli if $R>B$. Uniformly in these integers $a$ we obtain
+\[
+ \sum_{\substack{r\le R\\(a,r)=1}}|\D_h(x;r,a)|
+ \ll (\log(2x))^5\left(\sqrt x+R+\sqrt{xR}+x^{1-\beta/2}\right).
+\]
+This proves \eqref{eq:globalfixed} for $R=x^\theta$, absorbing the powers of the logarithm and the bounded initial $x$ into the implied constant. Notice that all sums over moduli are absolute before recombination. In particular any coefficients of modulus at most one preserve these comparison bounds in their respective test classes.
+
+To obtain \eqref{eq:bv}, put $R=x^{1/2}(\log x)^{-K}$. Since $\beta\ge1/2$, $R^{1/\beta}\le R^2=x(\log x)^{-2K}$ for $R\ge1$. The preceding general maximal perturbation bound therefore has arbitrary logarithmic savings when $K$ is chosen large enough in terms of $A$ (the other three terms are power-saving).
+
+For the complete primes, the classical Bombieri--Vinogradov theorem with logarithmically reduced square-root cutoff is used in the prime-count form \cite[(1.1)]{Maynard} and the standard von Mangoldt form \cite{Bombieri}. To obtain the log-weighted prime form from the latter, discard prime powers: their total proper-prime-power weight is $O(\sqrt y\log y)$, so the summed progression contribution for $r\le R$ is $O(R\sqrt y\log y)$, and the change in the center is $O(\sqrt y\log^2 y)$. For $R\le\sqrt y/(\log y)^{K_0}$ both terms have arbitrary logarithmic savings by taking $K_0$ large enough. Replacing $y$ in the center by the total prime log weight uses the prime number theorem with its classical logarithmic savings and $\sum_{r\le R}1/\ph(r)\ll\log(2R)$. Thus, for any $A_0>0$ one can take a single $K_0(A_0)$ that works for both weights at every sufficiently large endpoint $y$.
+
+For $wg$ sum the block discrepancies of the full primes multiplied by $\nu_j\le1$. Choose a fixed $L>A+5$ and use \eqref{eq:trivial} on blocks with $B\le x/(\log x)^L$: their sum is $O(x(\log x)^{3-L}+R(\log x)^3)$. For each larger block, both endpoints $y$ of the possibly partial block satisfy $x/(2(\log x)^L)<y\le x$. If $K>K_0(A+3)+L/2+1$, then $R\le \sqrt y/(\log y)^{K_0(A+3)}$ for sufficiently large $x$. Apply the classical estimates at each such endpoint and sum over $O(\log x)$ blocks, noting $\log y\asymp\log x$. This proves the bound for $wg$ and hence \eqref{eq:bv} by the triangle inequality. The exponent $K$ may depend on $A$ but the constructed set does not.
+
+For the cumulative second moment \eqref{eq:globall2}, let $x$ be dyadic, $R\ge\sqrt x$, and consider a block ending at $B\le x$. For $r\le R\wedge B$ use \eqref{eq:l2} because $R\ge\sqrt B$. For $B<r\le R$, each progression contains at most one prime from the block, so the sum over reduced classes is bounded by the sum over all block primes, whether coprime to $r$ or not. With normalized weights the progression part of $Z_b$ then satisfies, for each $r$,
+\[
+ \sum_{(a,r)=1}|Z_b(B;r,a)|^2
+ \le\sum_{p\in I} |f(p)-\nu|^2
+ \ll B/(\log B)^2.
+\]
+Indeed, the deleted primes number $O(B/(\log B)^2)$ and the retained primes have $|1-\nu|\ll1/\log B$. The squared center adds at most $2|Z_b(B)|^2\sum_{B<r\le R}1/\ph(r)$ to twice the progression bound. From the deterministic mass bound we have $|Z_b(B)|\ll B/(\log B)^2$. For this tail we use $\sum_{B<r\le R}1/\ph(r)\ll R/B$, which follows from $\sum_{r\le R} r/\ph(r)\ll R$ by the divisor expansion proved above. Thus the extra square sum is $O(BR/(\log B)^2)$, and the whole block has square sum $O(BR/\log B)$ (or $O(BR\log B)$ after multiplying by $\log^2 B$). Early blocks have zero perturbation. Minkowski's inequality in the common Euclidean space indexed by $r\le R$ and reduced $a\bmod r$, followed by dyadic summation of the block norms, proves \eqref{eq:globall2}. For example, $\sum_{B\le x}\sqrt{B/\log B}\ll\sqrt{x/\log x}$ by splitting at $B=\sqrt x$ and summing the resulting geometric series. No uniform natural-scale cumulative square bound at nondyadic cutoffs is claimed.
+
+To prove failure at large moduli, set $x=B$ at dyadic endpoints. For any fixed $\theta>\beta$, eventually $2B^\beta\le(B/2)^\theta$. Block discrepancies are the differences of the cumulative discrepancies at $B$ and $B/2$, with the same center. By the triangle inequality, for either weight the block lower bound \eqref{eq:hole} is at most
+\[
+ \mathcal M_{w f_{\mathcal S}}(B,B^\theta)
+ +\mathcal M_{w f_{\mathcal S}}(B/2,(B/2)^\theta).
+\]
+At least one of the two endpoints gives the claimed lower bound, with a changed absolute constant. This is true for every sufficiently large dyadic $B$ and for each weight separately; hence both have an unbounded sequence of bad endpoints. Applying the identical endpoint argument to \eqref{eq:holeH} gives the asserted two lower bounds for the cumulative perturbation $h$ itself. No assumption about the distribution of the primes in the earlier blocks is needed. This completes the proof.
+
+\section{What this obstruction does and does not establish}
+A subset of relative density one can therefore have a large maximal-residue defect of its own even though its perturbation from locally rescaled primes is tiny for each fixed residue and small in the blockwise and dyadic-endpoint residue-averaged square sums. Taking $\beta=1/2$ puts the defect at every fixed exponent beyond $1/2$ while retaining the full Bombieri--Vinogradov logarithmic cutoff. In particular the latter comparison has the usual scale $BR\log B$ with the actual log weights (compare \cite{DH,Gallagher}). This is a comparison bound, not a claim of a Barban--Davenport--Halberstam asymptotic for the retained primes at every fixed-power range. Wherever a bound of this scale is known for the unmodified block, the triangle inequality in the square norm preserves the order of that bound.
+
+Conditionally on the complete primes having level $\theta$ in the fixed-residue absolute-sum sense for every $\theta<1$ and every fixed residue, the fixed subset also has this property. Indeed, for a target $\theta$ choose $\theta<\theta'<1$ and $\theta/\theta'<\kappa<1$; split the blockwise scaled prime sum at $B=x^\kappa$ and apply the hypothesized bounds at both endpoints for larger blocks (the smaller endpoint is at least $B/2$, so $x^\theta\le (B/2)^{\theta'}$ for sufficiently large $x$). Then use \eqref{eq:globalfixed}. The analogous conditional implication for the maximal estimate at all fixed exponents below $\beta$ follows from part 2 and the same argument. Neither implication establishes its hypothesis for the genuine primes. The perturbation is also small with fully varying residues on smooth moduli: for any fixed $0<\sigma<\beta$ and $0<\theta<1$, writing $P^+(1)=1$ and $P^+(r)$ for the largest prime factor of $r>1$, there exists $\delta>0$ with
+\[
+ \sum_{\substack{r\le x^\theta\\P^+(r)\le x^\sigma}}\max_{(a,r)=1}|\D_h(x;r,a)|\ll_{\beta,\sigma,\theta} x^{1-\delta}.
+\]
+To see this, choose $\sigma/\beta<\kappa<1$. Blocks $B\le x^\kappa$ give $O((x^\kappa+x^\theta)\log^3(2x))$ by \eqref{eq:trivial}. In larger blocks the selected primes satisfy $q\ge B^\beta>x^\sigma$, so none divides any tested modulus. Use \eqref{eq:max} up to $R\wedge B$ and the trivial tail estimate if $R=x^\theta>B$. Dyadic summation gives $O(\log^4(2x)(\sqrt{xR}+x^{1-\beta/2}+R))$. All displayed exponents are below one. This is again a comparison with $wg$, not an independent prime distribution theorem on those moduli. Conversely, the theorem is not a barrier to methods using the exact von Mangoldt identities or multiplicative structure: thinning does not preserve those identities.
+
+\section{A precise remaining prime-weighted target}
+For the complete set of primes, let $D(x;r,a)=\D_{(\log)\one_{\rm prime}}(x;r,a)$. The required maximal quantity has the exact dual representation
+\begin{equation}\label{eq:dual}
+ \sum_{r\le R}\max_{(a,r)=1}|D(x;r,a)|
+ =\sup_{\substack{(a_r,r)=1\\|\lambda_r|\le1}}
+   \left|\sum_{r\le R}\lambda_r D(x;r,a_r)\right|.
+\end{equation}
+The upper bound is the triangle inequality and equality is obtained by taking a maximizing residue and the sign of its real error independently for each $r$. Thus if one expands the genuine prime weight using a convolution identity, all piecewise estimates must apply to this same arbitrary selector and signs, with total errors summable after the expansion. Fixed-residue estimates cannot be maximized over independent selectors without a further argument.
+
+For another formulation of the remaining gap, take an integer $k\ge1$ and define the centered moment for a dyadic modulus range
+\[
+ M_{2k}(x,R)=\sum_{R<r\le2R}\sum_{(a,r)=1\bmod r}|D(x;r,a)|^{2k}.
+\]
+H\"older's inequality gives
+\begin{equation}\label{eq:holder}
+ \sum_{R<r\le2R}\max_{(a,r)=1}|D(x;r,a)|
+ \ll R^{1-1/(2k)} M_{2k}(x,R)^{1/(2k)}.
+\end{equation}
+A sufficient, substantially stronger-than-known target for large moduli would be, for every fixed $k$, and every fixed $\eta>0$ and $\epsilon>0$, uniformly for $x^{1/2}/(\log x)^K\le R\le x^{1-\eta}$ for each fixed $K>0$,
+\begin{equation}\label{eq:target}
+ M_{2k}(x,R)\ll_{k,\eta,\epsilon,K} x^\epsilon R^2(x/R)^k.
+\end{equation}
+For $R\le x^\theta$ with $1/2<\theta<1$ choose $k$ with $\theta<k/(k+1)$ and then $\epsilon$ sufficiently small. Substitution in \eqref{eq:holder} gives a power saving $x^{1/2+\epsilon/(2k)}R^{1/2+1/(2k)}=O(x^{1-\delta})$. Choose $K$ large enough for the Bombieri--Vinogradov logarithmic cutoff (enlarging it by a constant if necessary to accommodate dyadic intervals). Then summing dyadic intervals and applying Bombieri--Vinogradov to smaller moduli would yield the log-weighted conjecture. The transition range is included in the hypothetical moment estimate; it is not established here. Partial summation then yields the prime-count version: for a target exponent $\theta$, choose a larger $\theta'<1$ and $\theta/\theta'<\kappa<1$, so the log-weighted estimate applies to $r\le x^\theta$ at every endpoint $t\ge x^\kappa$; for $t<x^\kappa$ use the trivial summed bound $O(\log(2t)(t\log(2x)+x^\theta))$. The sum of the integrated errors has arbitrary logarithmic savings, since $x^\kappa$ and $x^\theta$ are both power-saving.
+
+For clarity, the moment target concerns actual prime tuples, not a model with independent occupancy. Set $T=\sum_{p\le x}\log p$ and $S_a=\sum_{p\le x,\ p\equiv a\ (r)}\log p$. For $j\ge1$ one has the exact identity
+\begin{equation}\label{eq:tuple}
+ \sum_{(a,r)=1\bmod r} S_a^j
+ =\sum_{\substack{p_1,\ldots,p_j\le x\\p_i\equiv p_1\ (r)\ \forall i\\(p_1,r)=1}}
+       \prod_{i=1}^j\log p_i.
+\end{equation}
+For $j=0$ the sum is $\ph(r)$. Expanding $(S_a-T/\ph(r))^{2k}$ gives an alternating binomial combination of these sums with coefficients $(-T/\ph(r))^{2k-j}\binom{2k}{j}$. Repeated primes are included; the next subsection gives a way to absorb the repeated-index terms after exact centering on all integer slots. The hard task is cancellation across these terms down to the centered scale in \eqref{eq:target}, or another estimate of comparable strength for \eqref{eq:dual}. A bound on uncentered tuple counts or on the second moment alone does not supply this cancellation. The construction above gives a concrete reason why control of a small set of averaged tests can miss concentrated residue defects. It supplies no estimate of \eqref{eq:target} for the complete primes.
+
+\subsection*{Removing repeated indices from the prime moment target}
+The repeated-index terms in a raw moment expansion can in fact be disposed of at the required scale without assuming a variance theorem. The following elementary reformulation uses signed, genuinely prime-weighted correlations of distinct integer slots. It is a reduction, not an estimate of those correlations. For closely related work, Leung \cite[Conjecture 1.1, Theorem 1.1 and Sections 3--4]{Leung}, building on Montgomery and Soundararajan \cite{MS}, derives conditional centered moment asymptotics under a uniform prime-tuple hypothesis in a range of moduli near the endpoint. Those asymptotics use distinct-shift expansions but do not supply the unconditional uniform transition-range bound needed here. No novelty is claimed for the general method of moments or partition expansions.
+
+\begin{theorem}[A distinct-index criterion]\label{thm:distinct}
+Let $x\ge2$, $1\le R\le x/2$, $k\ge1$ an integer, and $T=\sum_{p\le x}\log p$. For each $R<r\le2R$ set
+\[
+ \rho_r=\frac{rT}{x\ph(r)},\qquad u_r(n)=\one_{n\,\rm prime}\log n-\rho_r\quad(1\le n\le x).
+\]
+Let
+\begin{equation}\label{eq:distinct}
+ C_{2k}(x,R)=\sum_{R<r\le2R}\ \sum_{\substack{1\le n_1,\ldots,n_{2k}\le x\\ n_i\equiv n_1\ (r)\ \forall i\\ (n_1,r)=1;\ n_i\,\mathrm{pairwise\ distinct}}}
+ \prod_{i=1}^{2k}u_r(n_i),
+\end{equation}
+where the tuples are ordered and the sum is signed. Write $E_k=R^2(x/R)^k(\log(2x))^{2k}$. There are positive constants depending only on $k$ such that
+\begin{align}
+ M_{2k}(x,R)&\le c_k C_{2k}(x,R)+C_k E_k,\label{eq:distinctupper}\\
+ |C_{2k}(x,R)|&\le C'_k (M_{2k}(x,R)+E_k).\label{eq:distinctlower}
+\end{align}
+Consequently the one-sided upper bound $C_{2k}(x,R)\le c_{k,\epsilon} x^\epsilon R^2(x/R)^k$ is equivalent to the corresponding upper bound for $M_{2k}$ (with the same uniformity range and all $\epsilon>0$).
+\end{theorem}
+\begin{proof}
+Fix $r,a$ reduced and write $S_j=\sum_{n\le x,\ n\equiv a\ (r)}u_r(n)^j$. A progression contains $x/r+O(1)$ positive integers up to $x$, so $S_1=D(x;r,a)+O(\rho_r)$. Since $T\ll x$ and $r/\ph(r)=\sum_{d\mid r}\mu^2(d)/\ph(d)\ll\log(2r)$ by the reciprocal-totient estimate, $|u_r(n)|\ll\log(2x)$. Thus $S_2\ll(x/r+1)(\log(2x))^2$ and
+\[
+ \sum_{R<r\le2R}\sum_{(a,r)=1} S_2^k\ll_k E_k.
+\]
+Also the sum of the $2k$-th powers of the centering errors $S_1-D$ is $O_k(R^2(\log(2x))^{2k})=O_k(E_k)$. The inequalities $|v+w|^{2k}\le 2^{2k-1}(|v|^{2k}+|w|^{2k})$ in both directions compare the sums of $S_1^{2k}$ and $|D|^{2k}$ up to these errors.
+
+For any finite list of real numbers $u_i$, put $m=2k$ and let $A_m$ be the sum of the products over ordered distinct indices. Inclusion--exclusion for equalities of indices (equivalently, the Newton identities) expresses $A_m$ as $S_1^m$ plus a finite linear combination, with coefficients depending only on $m$, of products $\prod_{B\in\mathcal P} S_{|B|}$ over non-discrete partitions $\mathcal P$ of $\{1,\ldots,m\}$. Indeed, expand the product of $(1-\one_{i_j=i_\ell})$ over all pairs $j<\ell$ inside the unrestricted tuple sum; the connected components of the chosen equalities give the partition. If $d\ge2$ is the total size of blocks of size at least two, each such product has absolute value at most $|S_1|^{m-d} S_2^{d/2}$ because $|S_j|\le\sum_i|u_i|^j\le S_2^{j/2}$ for $j\ge2$. For $d<m$, weighted Young's inequality gives
+\[
+ |S_1|^{m-d}S_2^{d/2}\le \epsilon_0 |S_1|^m+O_{m,\epsilon_0}(S_2^k)
+\]
+for every $\epsilon_0>0$; for $d=m$ the bound by $S_2^k$ is immediate. Taking $\epsilon_0$ small in terms of the finitely many coefficients yields
+\begin{equation}\label{eq:absorb}
+ |A_m-S_1^m|\le\tfrac12 S_1^m+C_m^* S_2^k.
+\end{equation}
+Thus $S_1^m\le 2 A_m+2 C_m^* S_2^k$ and $|A_m|\le\tfrac32 S_1^m+C_m^* S_2^k$. Sum these inequalities over the moduli and reduced classes and use the comparison with $D$ above. This proves \eqref{eq:distinctupper}--\eqref{eq:distinctlower}. The $\log^{2k}(2x)$ factor is absorbed by $x^\epsilon$, proving the asserted equivalence.
+\end{proof}
+
+For example the distinct quartic sum in one progression is exactly
+\[
+ A_4=S_1^4-6S_1^2S_2+3S_2^2+8S_1S_3-6S_4.
+\]
+The potentially large mixed repeated-index term $S_1^2S_2$ is absorbed by \eqref{eq:absorb}; a separate conjectural bound for the second moment is not needed in this reduction. The criterion works for every modulus in the dyadic range, including composite moduli, and uses the exact total prime mass rather than replacing it by $x$ at power-saving precision.
+
+Sorting the distinct slots gives a concrete target on genuine prime weights:
+\begin{align*}
+ C_{2k}(x,R)=(2k)!\sum_{R<r\le2R}
+ \sum_{0<h_2<\cdots<h_{2k}\le x/r}
+ \sum_{\substack{1\le n\le x-h_{2k}r\\(n,r)=1}}
+ \prod_{i=1}^{2k} u_r(n+h_i r),\qquad h_1=0.
+\end{align*}
+In particular a one-sided upper bound $C_4(x,R)\le c_\epsilon x^{2+\epsilon}$ uniformly in the transition and large-modulus range in \eqref{eq:target} would imply Elliott--Halberstam for every exponent below $2/3$, and the analogous bounds for all fixed even orders would imply the full fixed-power conjecture. These signed correlations remain unestimated at the required scale. Discarding signs or bounding the individual uncentered prime-tuple terms does not establish them.
+
+A complementary obstruction follows from \eqref{eq:holeH}. For the actual log-weighted perturbation on a block and $m=2k$, H\"older on the selected holes gives
+\[
+ \sum_{q\in\Qset}\sum_{(a,q)=1}|(\log B)H_{\log p/\log B}(B;q,a)|^{2k}
+ \gg_k \frac{B^{2k}}{Q^{2k-1}\log B}.
+\]
+Relative to the proposed scale $Q^2(B/Q)^k$, the ratio is at least a constant times $B^k/(Q^{k+1}\log B)$. For $\beta<k/(k+1)$ this exceeds a positive power of $B$ (up to a logarithm). In particular the perturbation violates the quartic target at $\beta=1/2$ (if $Q$ itself is prime, omitting that single endpoint changes the aggregate lower bound by at most $O(B\log B/Q)$, negligible here), despite the square-root Bombieri--Vinogradov inheritance and natural-scale perturbation variance. This comparison shows precisely why a higher-moment estimate cannot simply be inferred from the checked lower-order tests on an arbitrary prime-supported weight. It is not a lower bound for the fourth moment of the complete primes.
+
+\paragraph{Status and disclosure.} This note presents a proved construction and its limitations, not a solution of Elliott--Halberstam. The arguments use the classical prime number theorem and Bombieri--Vinogradov as cited inputs; the concentration, comparison and recombination arguments are given explicitly. A focused literature search located the closely related random-sieve, discrepancy and conditional moment work cited above but did not identify this exact joint thinning statement. No priority or exhaustive novelty claim is made. The square-root extension, perturbation lower bound and distinct-index criterion are included with proofs, not as a claim of a new unconditional estimate for the original primes. The mathematical development and drafting received substantial assistance from OpenAI ChatGPT; this manuscript has not undergone independent expert review. No external submission is represented.
+
+\begin{thebibliography}{99}\small
+\bibitem{mathdb} MathDB, Elliott--Halberstam conjecture, problem 316120, current fixed-power statement (accessed 12 December 2026), \url{https://mathdb.com/p/316120/elliott-halberstam-conjecture}.
+\bibitem{EH} P. D. T. A. Elliott and H. Halberstam, A conjecture in prime number theory, \emph{Symposia Mathematica}, IV (1970), 59--72.
+\bibitem{Bombieri} E. Bombieri, On the large sieve, \emph{Mathematika} 12 (1965), 201--225. \href{https://doi.org/10.1112/S0025579300005313}{doi:10.1112/S0025579300005313}.
+\bibitem{DH} H. Davenport and H. Halberstam, Primes in arithmetic progressions, \emph{Michigan Math. J.} 13 (1966), 485--489.
+\bibitem{Gallagher} P. X. Gallagher, The large sieve, \emph{Mathematika} 14 (1967), 14--20. \href{https://doi.org/10.1112/S0025579300007968}{doi:10.1112/S0025579300007968}.
+\bibitem{FG} J. Friedlander and A. Granville, Limitations to the equi-distribution of primes I, \emph{Ann. of Math.} 129 (1989), 363--382. \href{https://doi.org/10.2307/1971450}{doi:10.2307/1971450}.
+\bibitem{Freedman} D. A. Freedman, On tail probabilities for martingales, \emph{Ann. Probab.} 3 (1975), 100--118. \href{https://doi.org/10.1214/aop/1176996452}{doi:10.1214/aop/1176996452}.
+\bibitem{Maynard} J. Maynard, Primes in arithmetic progressions to large moduli III: Uniform residue classes, \emph{Mem. Amer. Math. Soc.} 306, no. 1544 (2025), \href{https://arxiv.org/abs/2006.08250}{arXiv:2006.08250}.
+\bibitem{Stadlmann} J. Stadlmann, On primes in arithmetic progressions and bounded gaps between many primes, \emph{Adv. Math.} 468 (2025), 110190. \href{https://doi.org/10.1016/j.aim.2025.110190}{doi:10.1016/j.aim.2025.110190}.
+\bibitem{Pascadi} A. Pascadi, On the exponents of distribution of primes and smooth numbers, preprint (2025), \href{https://arxiv.org/abs/2505.00653v2}{arXiv:2505.00653v2}.
+\bibitem{KLM} N. Kandhil, A. Languasco and P. Moree, Pair correlation of zeros of Dirichlet L-functions: a possible path towards the conjectures of Chowla, Elliott--Halberstam and Montgomery, \emph{Math. Ann.} 394 (2026), article 43. \href{https://doi.org/10.1007/s00208-026-03383-y}{doi:10.1007/s00208-026-03383-y}.
+\bibitem{BFT} W. Banks, K. Ford and T. Tao, Large prime gaps and probabilistic models, \emph{Invent. Math.} 233 (2023), 1471--1518. \href{https://doi.org/10.1007/s00222-023-01199-0}{doi:10.1007/s00222-023-01199-0}.
+\bibitem{GS} A. Granville and K. Soundararajan, An uncertainty principle for arithmetic sequences, \emph{Ann. of Math.} 165 (2007), 593--635. \href{https://doi.org/10.4007/annals.2007.165.593}{doi:10.4007/annals.2007.165.593}.
+\bibitem{MaynardSubsets} J. Maynard, Dense clusters of primes in subsets, \emph{Compos. Math.} 152 (2016), 1517--1554. \href{https://doi.org/10.1112/S0010437X16007296}{doi:10.1112/S0010437X16007296}.
+\bibitem{Leung} S.-K. Leung, Moments of primes in progressions to a large modulus, \emph{Forum Math.} 38 (2026), 555--574. \href{https://doi.org/10.1515/forum-2024-0292}{doi:10.1515/forum-2024-0292}.
+\bibitem{MS} H. L. Montgomery and K. Soundararajan, Primes in short intervals, \emph{Comm. Math. Phys.} 252 (2004), 589--617. \href{https://arxiv.org/abs/math/0409258}{arXiv:math/0409258}.
+\end{thebibliography}
+\end{document}
