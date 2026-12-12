@@ -2,9 +2,9 @@
 
 ## A criterion using weights supported on composites
 
-[Read the paper (PDF, 20 pages)](eh-composite-factor-criterion.pdf) · [LaTeX source](eh-composite-factor-criterion.tex)
+[Read the paper (PDF, 22 pages)](eh-composite-factor-criterion.pdf) · [LaTeX source](eh-composite-factor-criterion.tex)
 
-Interpolation transfers a uniform discrepancy estimate for a family of composite weights to the genuine prime weights. The revised paper isolates the remaining convolution with a long prime variable. The dispersion analysis shows how adversarial residue choices concentrate mass and gives a bound after removing high loads. The required cancellation for the remaining terms is open.
+Interpolation transfers a uniform discrepancy estimate for a family of composite weights to the genuine prime weights. The revised paper isolates the remaining convolution with a long prime variable. **Correction.** The proposed uniform quadratic estimate fails even after high loads are removed. The counterexample uses shorter product blocks. The linear removal bound survives. The estimate restricted to near-full-scale blocks remains open.
 
 ## First working paper
 
