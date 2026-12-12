@@ -18,11 +18,11 @@
 \newcommand{\e}{\varepsilon}
 \title{A finite-parameter composite-factor criterion for Elliott--Halberstam}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
-\date{December 2026 (corrected integrated version)}
+\date{December 2026 (integrated phase-averaging revision)}
 \begin{document}
 \maketitle
 \begin{abstract}
-A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. We also disprove the proposed uniform trimmed quadratic estimate by spreading medium-sized incidence loads across genuine primes in shorter product blocks. Those blocks can be discarded at the final linear scale; the trimmed estimate restricted to the remaining near-full-scale blocks is not proved or disproved here. No new exponent of distribution for the ordinary primes is claimed.
+A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. We also disprove the proposed uniform trimmed quadratic estimate by spreading medium-sized incidence loads across genuine primes in shorter product blocks. Those blocks can be discarded at the final linear scale; the trimmed estimate restricted to the remaining near-full-scale blocks is not proved or disproved here. A further section gives a multiplicative phase-averaging consequence of a recent level-averaged spectral theorem and a uniform power-saving estimate for an open region of genuine three-factor blocks. Neither controls the remaining two-factor prime problem. No new exponent of distribution for the ordinary primes is claimed.
 \end{abstract}
 
 \section{Statement and scope}
@@ -645,6 +645,119 @@ uniformly for fixed $K,A'>0$ in the long-prime range of Theorem~\ref{balanced} (
 
 For rectangular kernels, Proposition~\ref{period} identifies the complete-period and suitable large-common-factor contributions as already small. The complete reference bound (with $W$ replaced by the weight of the retained primes) and the absolute large-common-factor bound remain valid after trimming. However, the retained prime subset depends on the selectors. A signed exponential-sum bound over all primes cannot automatically be transferred to that subset, and the discarded quadratic mass need not be small merely because its linear contribution is small. Restricting the upper bound \eqref{dispbound} to the smaller set does not improve its exponents. The original uniform trimmed target is retired; the restricted sufficient estimate \eqref{restrictedtarget} is recorded only as an unresolved possibility, not as a justified premise for a proof. No result here improves the unconditional level of distribution for the complete primes.
 
+\section{Multiplicative phase averaging and a further three-factor estimate}
+\label{shiftsec}
+We leave the uniform quadratic dispersion target, which has been disproved above. The following are two separate unconditional estimates: the first concerns phase averaging in a recent spectral large sieve, and the second a region of the genuine three-factor Vaughan convolution. Neither yields an improved level of distribution for the primes. In particular, the first is not asserted to transfer automatically to the unaveraged prime sum.
+
+\subsection*{A level-dependent phase family}
+Let $q\in(Q,2Q]$ run through all integers, choose independently $(a_q,q)=1$, and take an integer $1\le H\le Q$. Set
+\[
+ w_{q,t}=\#\{1\le r\le H:t\equiv ra_q\pmod q\}.
+\]
+One can instead use $t\equiv a_q\bar r\pmod q$ with $(r,q)=1$. In either case $0\le w_{q,t}\le1$ and $\|w\|_1\asymp QH$, where the norm is the sum over $q,t$. For the inverse case, counting multiples with inclusion--exclusion gives
+\[
+ \sum_{Q<q\le2Q}\sum_{r\le H}\one_{(r,q)=1}
+ = Q\sum_{r\le H}\frac{\varphi(r)}r+O\left(\sum_{r\le H}\tau(r)\right)\asymp QH.
+\]
+Here $\sum_{r\le H}\varphi(r)/r\asymp H$ follows from the elementary divisor formula for $\varphi(r)/r$, and the error is $O(H\log(2H))$; bounded $Q$ is immaterial.
+
+\begin{lemma}\label{shiftroot}
+For any integer quadratic $F(t)=At^2+Bt+C$ with $A\ne0$ and every $Q\ge2$,
+\[
+ \sum_{Q<q\le2Q}\#\{t\pmod q:F(t)\equiv0\pmod q\}
+ \ll_\e Q^{1+\e}\tau(|A|)\log(2Q).
+\]
+The bound is uniform in the other coefficients, including polynomials with zero discriminant.
+\end{lemma}
+\begin{proof}
+Write $g=(q,A,B,C)$ and $h=q/g$. The number of roots modulo $q$ equals $g$ times the number of roots of $F/g$ modulo $h$. At every prime dividing $h$, the coefficients of $F/g$ are not all divisible by that prime. If the quadratic coefficient is a unit, completion of the square bounds the number of roots modulo $p^j$ by $O(p^{\lfloor j/2\rfloor})$, with an absolute constant. Indeed a square congruence to zero has exactly $p^{\lfloor j/2\rfloor}$ roots, and for a nonzero square target of valuation $2k<j$, there are at most $2p^k$ roots for odd $p$ and at most $4p^k$ for $p=2$. For the quadratic completion at $p=2$, the map $t\mapsto2At+B$ modulo $2^{j+2}$ gives the same bound with a larger absolute constant. If the quadratic coefficient is divisible by $p$ but the linear coefficient is a unit, there is a unique root modulo $p$ and a unique lift to every $p^j$ by Hensel's lemma. If both are divisible by $p$, the constant term is a unit and there are no roots. The Chinese remainder theorem thus bounds the root count by $O_\e(q^\e g\,s(h))$, where $s(h)=\prod_{p^j\parallel h}p^{\lfloor j/2\rfloor}$. Since $s(h)^2\mid h$,
+\[
+ \sum_{h\le Y}s(h)\le\sum_{j\le\sqrt Y}j\lfloor Y/j^2\rfloor\ll Y\log(2Y).
+\]
+Now $g\mid A$, so summing the bound over $g\mid |A|$ and $h\le 2Q/g$ proves the claim.
+\end{proof}
+
+To apply Pascadi's level-averaged exceptional-spectrum estimate \cite[Theorem 4.1]{pascadishift}, let $N,X\ge1$ denote the Fourier length and exceptional-spectrum parameter and use a fixed smooth function $\Psi$ supported on a compact subinterval of $(0,\infty)$. The counting quantity $W$ in that theorem is a maximum of weighted counts of
+\[
+ (b-ct)(d+ct)\equiv1\pmod{cq},
+ \qquad c\asymp NX/Q,
+\]
+with the other restrictions of that theorem. If $c\nmid bd-1$ there are no solutions; otherwise the congruence is equivalent to
+\[
+ -ct^2+(b-d)t+(bd-1)/c\equiv0\pmod q.
+\]
+In particular, Lemma~\ref{shiftroot}, the divisor bound for $c\ll NX/Q$, and $w_{q,t}\le1$ show $W\ll Q(QNX)^{o(1)}$, with the subpower bound uniform in the arbitrary $a_q$. Thus $XW\ll (QNX)^{o(1)}\|w\|_1(1+N/Q)$ whenever $X\le H(1+N/Q)$. In the spectral notation of \cite{pascadishift}, its estimate now reads
+\begin{equation}\label{shiftSpectral}
+ \sum_{q,t}w_{q,t}\sum_{\lambda_f<1/4}^{\Gamma_0(q)}X^{2\theta_f}
+ \left|\sum_n\Psi(n/N)e(tn/q)\rho_{f\infty}(n)\right|^2
+ \ll_{\Psi,\e}(QNX)^\e QH(1+N/Q)N.
+\end{equation}
+We have relabelled the arbitrary small exponent in the cited theorem. This is a consequence of its published counting criterion; we make no claim of priority for the spectral inequality itself. The Fourier coefficients $\rho_{f\infty}(n)$ and the exceptional parameter $\theta_f$ are normalized as in that theorem.
+
+The arithmetic transfer is not automatic. If one inserts a multiplier $r$ into both sides of $dp\equiv a_q\pmod q$, a completion in a free variable $v$ has phase $e(hra_q\overline{rdp}/q)=e(ha_q\overline{dp}/q)$ for unit $r,d,p$. The new phase disappears. Likewise, if one tries to shift a prime variable by a ratio of two distinct smaller primes while preserving the product, the support of the prime variable is lost. Thus \eqref{shiftSpectral} applies to a family with independent shifts, not by itself to the original selected residue. An actual amplification must produce the requisite independence before completion and preserve the signed arithmetic weights. We do not have such a transfer.
+
+\subsection*{Uniform estimates for an open region of three-factor blocks}
+The following further arithmetic estimate uses the published general-modulus bilinear reciprocal estimate of Bourgain and Garaev \cite[Theorem 3]{bourgainGaraev}. It handles the actual M\"obius and prime variables simultaneously in the presence of a sufficiently long free factor, including cases in which direct floor counting is insufficient. The result holds for arbitrary bounded coefficients on the two short factors, so there is no prime substitution or smoothing assumption on those factors.
+
+\begin{theorem}\label{threefactorregion}
+Let $0<\theta<1$ and let $\alpha,\beta,\gamma>0$ satisfy $\alpha+\beta+\gamma=1$ and $\gamma\le\theta$. Suppose there exist fixed positive integers $k,l$ such that, on putting
+\begin{align*}
+ s_1&=\min\{\gamma/2-(k-1)\alpha,\ k\alpha-\theta/2\},\\
+ s_2&=\min\{\gamma/2-(l-1)\beta,\ l\beta-\theta/2\},\\
+ \sigma&=(s_1+s_2)/(2kl),
+\end{align*}
+we have $s_1,s_2>0$ and $\sigma>\theta-\gamma$. Let $D\asymp x^\alpha$, $P\asymp x^\beta$, $V\asymp x^\gamma$, with fixed comparison constants. For arbitrary $|A_d|,|B_m|\le1$ define
+\[
+ b(n)=\sum_{dmv=n}\one_{D/2<d\le D}\one_{P/2<m\le P}\one_{V/2<v\le V} A_dB_m.
+\]
+Then for some $c>0$ depending only on the fixed parameters,
+\[
+ \E_{x,Q}^*(b)\ll x^{1-c}\qquad(1\le Q\le x^\theta).
+\]
+The same holds for $A_d=\mu(d)$ and $B_m=\one_{m\ \mathrm{prime}}\log m$, decreasing $c$ if necessary. There is no restriction on the modulus factorization, the choice of reduced residues, or the endpoints in the seminorm.
+\end{theorem}
+\begin{proof}
+First restrict the $d,m$ variables to arbitrary subintervals of their displayed dyadic intervals. In place of the sharp $v$-interval, insert a smooth mask $f(v/V)$ supported in a fixed compact subinterval of $(0,\infty)$. For use below it suffices to allow masks with $\|f\|_\infty\ll1$ and $\|f^{(j)}\|_1\ll_j \Delta^{1-j}$ for all $j\ge1$, where $\Delta=x^{-\delta}$ and $\delta>0$ is a fixed small parameter. All constants in these mask bounds are uniform. Use the Fourier convention $\widehat f(\xi)=\int f(z)e(-\xi z)\,dz$. For $(dm,q)=1$, Poisson summation gives
+\[
+ \sum_{v\equiv a\overline{dm}\bmod q}f(v/V)
+ =\frac Vq\sum_{h\in\mathbb Z}\widehat f(hV/q)e(ha\overline{dm}/q).
+\]
+When $(dm,q)>1$ both the progression term and the coprime mean vanish. For the unit pairs the $h=0$ term is independent of $a$ and cancels after subtracting the average over all reduced residues. Bounding the other frequencies uniformly in $a$ and then subtracting that average costs at most a factor of two.
+
+The mask bounds give $|\widehat f(z)|\ll_j\min(1,|z|^{-1},\Delta^{1-j}|z|^{-j})$. Thus $(V/q)\sum_{h\ne0}|\widehat f(hV/q)|\ll\log(2x)$, and the same expression restricted to $|h|>(q/V)x^{2\delta}$ is $O_A(x^{-A})$ for any fixed $A$, choosing $j$ sufficiently large. These statements follow by comparison with the sums of $h^{-1}$ and $h^{-j}$; if the cutoff is less than one, the latter bound applies directly to every nonzero frequency.
+
+For each remaining frequency, put $r=q/(q,h)$. Then $Vx^{-2\delta}\le r\le x^\theta$. The numerator $(h/(q,h))a$ is a unit modulo $r$, and $\overline{dm}$ reduces to the inverse modulo $r$. The extra coprimality with $q$ is incorporated into the separate bounded coefficients on $d$ and $m$. Theorem 3 of \cite{bourgainGaraev}, applied to intervals $[1,\lceil D\rceil]$, $[1,\lceil P\rceil]$ with coefficients zero outside the chosen subintervals, bounds the resulting double sum by
+\begin{multline*}
+ \ll_{k,l}(\log(2x))^{C_{k,l}} DP
+ \left(D^{k-1}r^{-1/2}+r^{1/2}D^{-k}\right)^{1/(2kl)}\\
+ \times\left(P^{l-1}r^{-1/2}+r^{1/2}P^{-l}\right)^{1/(2kl)}
+ \ll DP\,x^{-\sigma+\delta/(kl)}(\log(2x))^{C_{k,l}}.
+\end{multline*}
+The last inequality uses the lower and upper bounds on $r$ and the definitions of $s_1,s_2$. If $k=1$ or $l=1$ and a length exceeds $r$, one may first combine its coefficients by residue modulo $r$, divide by $O(1+\text{length}/r)$, and apply the same formula to length $r$. The factor $r^{-1/2}+r^{1/2}/\text{length}$ used in the displayed bound is then comparable to $r^{-1/2}$, and the product of the new length and the normalization is $O(\text{original length})$. If the integer is at least two, positivity of the corresponding $s_i$ already forces the length to be less than $r$ for sufficiently small $\delta$. Thus no interval-length convention in the cited bound is exceeded.
+The formula above, the Fourier coefficient sum, and the negligible tail give, uniformly in $q\le x^\theta$, the residue and the mask,
+\begin{equation}\label{smoothtypeI2}
+ |\D_{q,a}(\text{masked block})|
+ \ll DP\,x^{-\sigma+\delta/(kl)}(\log(2x))^{C'_{k,l}}+DP\,x^{-10}.
+\end{equation}
+Here the discrepancy sums the whole masked block, not an additional sharp product cutoff.
+
+For an arbitrary endpoint $t\le x$, partition the $d$ and $m$ dyadic intervals into $O(\Delta^{-1})$ intervals each, of relative length at most $O(\Delta)$. There are $O(x^{2\delta})$ boxes. In a box choose representative values $d_0,m_0$. As $d,m$ vary in the box, $t/(dmV)$ differs from $t/(d_0m_0V)$ by $O(\Delta)$, since $DPV\asymp x$. The indicator of $v/V\in(1/2,1]$ and $dmv\le t$ can therefore be replaced by a smooth mask for the fixed clipped interval with transition widths $O(\Delta)$. The pointwise absolute error is dominated by a nonnegative smooth mask supported in a union of $O(1)$ intervals of total length $O(\Delta)$ around the cutoff and dyadic boundaries. Both masks satisfy the derivative and support conditions used above, uniformly even for a clipped interval of length $O(\Delta)$ or an empty interval. Such masks can be made by convolution with a fixed smooth nonnegative mollifier at scale $\Delta$, with enlarged boundary intervals for the error mask.
+
+For signed coefficients the boundary error in the discrepancy is bounded by the positive boundary progression sum plus its coprime mean, with $|A_d|,|B_m|$ in place of the signed coefficients. This in turn is at most the absolute discrepancy of the positive smooth boundary block plus twice its coprime mean. Apply \eqref{smoothtypeI2} to the main mask and this boundary block. The boundary means, summed over the boxes and all $q\le Q$, are at most
+\[
+ \ll DP(\Delta V+1)\sum_{q\le Q}\frac1{\varphi(q)}\ll (\Delta x+DP)\log(2x),
+\]
+where the first bound just counts the supported integers $v$ and $\sum_{q\le Q}1/\varphi(q)\ll\log(2Q)$ follows from the standard divisor formula for $q/\varphi(q)$. All bounds are uniform in the endpoint and the chosen reduced residue for each $q$. Thus, after summing the main and boundary discrepancy bounds over boxes and moduli, we obtain
+\begin{multline*}
+ \E_{x,Q}^*(b)\ll
+ x^{1+\theta-\gamma-\sigma+(2+1/(kl))\delta}(\log(2x))^{C'_{k,l}}\\
+ + (x^{1-\delta}+x^{1-\gamma})\log(2x)+O(x^{-2}).
+\end{multline*}
+Choose $\delta>0$ sufficiently small in terms of the strict margins and $\gamma$. Every term has a fixed power saving, after absorbing logarithms. For the stated prime coefficient, normalize by $\log(2P)$ and absorb the extra logarithm. This proves the theorem.
+\end{proof}
+
+For instance, take $\theta=3/5$, $\alpha=\beta=41/200$, $\gamma=59/100$, and $k=l=2$. Then $s_1=s_2=9/100$, $\sigma=9/400$ and $\theta-\gamma=1/100$, leaving a margin $1/80$. The strict inequalities cover an open region of exponent triples. Direct progression floor counting, in contrast, would give $QDP=x^{1.01}$ here. This is an estimate for genuine three-factor convolution blocks at the stated lengths, not for the full Vaughan identity at modulus exponent $3/5$. It is a consequence of a published general-modulus reciprocal estimate, and no independent novelty claim is made. In particular the balanced two-factor term with no long free variable, $d\asymp x^{0.47}$ and $p\asymp x^{0.53}$ at $q\asymp x^{0.51}$, is not treated by this theorem. The masks and spectral averaging above therefore do not close the prime-specific problem.
+
 \section{Passage to primes and the remaining gap}
 \paragraph{Prime powers and the required centering.}
 Let $f_p(n)=\one_{n\text{ prime}}\log n$. For any fixed $\theta<1$, the contribution from $\Lambda-f_p$ satisfies $\E^*_{x,x^\theta}(\Lambda-f_p)\ll_\theta x^{1-c}$ for some $c>0$. Here are details to avoid a loss of $Q$ on the square powers. Fix $K\ge2$ such that $\theta+1/(K+1)<1$. The weights for powers of exponent $k>K$ have total $O(x^{1/(K+1)}L^2)$, which remains a power saving after multiplication by $2Q$. For a fixed exponent $2\le k\le K$, the number of unit roots of $b^k=a\pmod q$ is at most $2k^{\omega(q)}\ll_{k,\e}q^\e$. The first bound follows from the cyclic unit groups at odd prime powers, the at-most-two cyclic factors of the unit group at powers of two (one factor of order at most two), and the Chinese remainder theorem. Consequently the absolute discrepancy from these weights is at most $O_{k,\e}(Lq^\e(x^{1/k}/q+1))$ per modulus: bound the progression sum by counting all possible integer bases and bound the coprime mean by the maximum of those progression sums. Summing gives $O_{K,\e}(L x^\e(x^{1/2}(1+L)+Q))$, a power saving for small fixed $\e$.
@@ -656,7 +769,7 @@ If only the endpoint form of \eqref{hyp} is assumed for every fixed $\theta<1$, 
 \paragraph{The exact unresolved estimate.}
 The two unconditional anchors in Proposition~\ref{anchors} are insufficient for Lemma~\ref{interp}. As a check on the analytic inference alone, the scalar polynomial $F(z)=x z(z-1)(z-2)$ vanishes at $0,1,2$ and obeys the complex envelope of Lemma~\ref{envelope}, but $F'(0)=2x$. This is not an arithmetic counterexample or a surrogate prime sequence; it rules out an interpolation argument using only those bounds. A continuum estimate such as \eqref{hyp}, or estimates at the growing number of nodes of Theorem~\ref{main}, is genuinely needed for this method. The tail in \eqref{tail} includes balanced products $d,m\asymp\sqrt{x}$ once $\theta>1/2$ and $x$ is large. The elementary floor-count treatment of the short factor does not control this region. Theorem~\ref{balanced} handles its prime-power divisor contribution in the derivative at zero for $\theta<12/23$, leaving the long-prime convolution, not the entire balanced real-parameter family. Existing estimates for divisor functions or primes that fix a residue or restrict the moduli cannot automatically supply \eqref{hyp}, whose maximum and sum are unrestricted. See, for instance, the distinctions in \cite{fkm,maynard}. 
 
-The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum and removes the complete-period and suitable large-common-factor parts at the requisite scale. Both the direct untrimmed quadratic target and the previously proposed uniform trimmed quadratic target are false, the latter by Proposition~\ref{mediumload}. The large-load removal lemma is unaffected. The shorter product blocks can be discarded by \eqref{shortblocklinear}; the restricted near-full-scale target \eqref{restrictedtarget} remains unresolved, and the proof of Elliott--Halberstam remains open. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown.
+The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum and removes the complete-period and suitable large-common-factor parts at the requisite scale. Both the direct untrimmed quadratic target and the previously proposed uniform trimmed quadratic target are false, the latter by Proposition~\ref{mediumload}. The large-load removal lemma is unaffected. The shorter product blocks can be discarded by \eqref{shortblocklinear}; the restricted near-full-scale target \eqref{restrictedtarget} remains unresolved, and the proof of Elliott--Halberstam remains open. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown. Section~\ref{shiftsec} gives a phase-averaged spectral consequence and a uniform power-saving estimate for a further open region of actual three-factor blocks. Neither supplies a transfer to the unrestricted signed two-factor sum; the absence of a sufficiently long free variable in that sum is essential.
 
 \paragraph{AI assistance.} This note was developed, written, and internally checked with substantial ChatGPT assistance. It has not undergone independent expert peer review. The listed addresses are contacts only.
 
@@ -674,5 +787,7 @@ The derivative identity and the complex interpolation ingredients are standard i
 \bibitem{fr} \`E. Fouvry and M. Radziwi\l\l, Level of distribution of unbalanced convolutions, \emph{Ann. Sci. \`Ec. Norm. Sup\'er.} (4) 55 (2022), 537--568. \href{https://doi.org/10.24033/asens.2501}{doi:10.24033/asens.2501}; \href{https://arxiv.org/abs/1811.08672}{arXiv:1811.08672}.
 \bibitem{mv} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007, Corollaries 11.19--11.20.
 \bibitem{gallagher} P. X. Gallagher, A larger sieve, \emph{Acta Arith.} 18 (1971), 77--81. \href{https://doi.org/10.4064/aa-18-1-77-81}{doi:10.4064/aa-18-1-77-81}.
+\bibitem{bourgainGaraev} J. Bourgain and M. Z. Garaev, Kloosterman sums in residue rings, \emph{Acta Arith.} 164 (2014), 43--64, Theorem 3. \href{https://doi.org/10.4064/aa164-1-4}{doi:10.4064/aa164-1-4}.
+\bibitem{pascadishift} A. Pascadi, Sums of Kloosterman fractions and applications, preprint, November 2026, Theorem 4.1. \href{https://arxiv.org/abs/2611.34917}{arXiv:2611.34917}.
 \end{thebibliography}
 \end{document}
