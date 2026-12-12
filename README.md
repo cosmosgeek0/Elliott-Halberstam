@@ -2,9 +2,9 @@
 
 ## A criterion using weights supported on composites
 
-[Read the paper (PDF, 29 pages)](eh-composite-factor-criterion.pdf) · [LaTeX source](eh-composite-factor-criterion.tex)
+[Read the paper (PDF, 35 pages)](eh-composite-factor-criterion.pdf) · [LaTeX source](eh-composite-factor-criterion.tex)
 
-**Correction.** The proposed uniform quadratic estimate fails even after high loads are removed. Short product blocks give a counterexample. The paper proves a restricted three-factor estimate and studies exact quadratic resonances. The remaining signed two-factor bound is open.
+**Correction.** Short product blocks disprove the proposed uniform quadratic estimate even after high loads are removed. The paper derives a restricted three-factor bound and improves incidence estimates for varying phase selectors. Transferring the gain to the signed two-factor problem remains open.
 
 ## First working paper
 

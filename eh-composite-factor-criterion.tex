@@ -18,11 +18,11 @@
 \newcommand{\e}{\varepsilon}
 \title{A finite-parameter composite-factor criterion for Elliott--Halberstam}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
-\date{December 2026 (integrated phase-rigidity revision)}
+\date{December 2026 (integrated incidence revision)}
 \begin{document}
 \maketitle
 \begin{abstract}
-A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. We also disprove the proposed uniform trimmed quadratic estimate by spreading medium-sized incidence loads across genuine primes in shorter product blocks. Those blocks can be discarded at the final linear scale; the trimmed estimate restricted to the remaining near-full-scale blocks is not proved or disproved here. Further results give a multiplicative phase-averaging estimate, a refinement of the total spectral resonance count for arbitrary and polynomial-root phase selectors, and a power-saving estimate for an open region of genuine three-factor blocks. The phase rigidity argument treats exact quadratic resonances by proportionality classes. None controls the remaining signed two-factor prime problem. No new exponent of distribution for the ordinary primes is claimed.
+A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. We also disprove the proposed uniform trimmed quadratic estimate by spreading medium-sized incidence loads across genuine primes in shorter product blocks. Those blocks can be discarded at the final linear scale; the trimmed estimate restricted to the remaining near-full-scale blocks is not proved or disproved here. Further results give a multiplicative phase-averaging estimate, a refinement of the total spectral resonance count for arbitrary and polynomial-root phase selectors, and a power-saving estimate for an open region of genuine three-factor blocks. The phase rigidity argument treats exact quadratic resonances by proportionality classes. A two-level lattice correlation bound and a hyperbolic orbit count further reduce the geometric incidence loss in the critical short-Fourier range; the latter uses existing spectral estimates in the reverse direction. The arithmetic transfer remains unresolved, and these bounds do not improve the published smooth-phase spectral estimate in that range. None controls the remaining signed two-factor prime problem. No new exponent of distribution for the ordinary primes is claimed.
 \end{abstract}
 
 \section{Statement and scope}
@@ -789,6 +789,171 @@ Theorem~\ref{rigidity} yields the natural bound $\mathcal S(X)\ll_\e U^\e MN(1+N
 
 The advance concerns a smooth Fourier sequence with one linear phase per level. It neither proves that simultaneous maximizing residues of the prime problem satisfy a small polynomial-family cover, nor supplies a completion of their signed two-factor block with the required Fourier length. For $N\le Q$ the arbitrary-selector range need not improve the earlier single-level guarantee. In particular, a large Fourier length after completing modulo a product of two moduli cannot be used with the level of just one factor without proving an additional separation of phases and coefficients. These limitations prevent any conclusion here about a larger exponent of distribution for the primes.
 
+\subsection*{Two-level correlations and a bound from orbit counting}
+We now examine the incidence problem \eqref{rigidityIncidence} in the short Fourier range $X\asymp Q$, $N\asymp Q^{2/3}$. The goal in this range would be $I\ll_\e Q^{2+\e}$. We give two improvements on the preceding $Q^{5/2+\e}$ estimate, one elementary and one using the known exceptional-spectrum estimate at a single level in the reverse direction. The latter does not improve that published spectral estimate itself. Neither result establishes the arithmetic transfer to the original signed prime sum.
+
+Throughout this subsection $q\in\mathcal Q\subset(Q,2Q]$, one arbitrary $t_q\bmod q$ is selected at each level, and $I$ counts the incidences $q\mid F(t_q)$ with
+\begin{equation}\label{pairF}
+ F(T,S)=-cT^2+(b-d)TS+kS^2,\qquad k=(bd-1)/c,
+\end{equation}
+where $c\asymp C=Q^{2/3}$, $|b|,|d|\le B\asymp Q$, $c\mid bd-1$ and $bd\ne1$. We may retain the additional restriction $b\not\equiv\pm1\pmod c$ from \eqref{rigidityIncidence}, but none of the new incidence bounds requires it. There are $O_\e(Q^\e B^2)$ triples. All estimates below also apply to $B\le Q^{1+\delta}$ with an additional factor $Q^{O(\delta)}$, for $0<\delta<1/10$; thus the truncation in the Poisson argument is permissible by taking $\delta$ small in terms of the desired $\e$.
+
+The uniform bound $W\ll Q^{o(1)}$ for an individual triple is false. For odd $q$, select $t_q\equiv-2^{-1}\pmod q$. Then $c=4l$, $b=1-2l$, $d=1+2l$, $k=-l$ give $F(T,1)=-l(2T+1)^2$, which vanishes at every chosen level. For $l\asymp C$, all the height and nontriviality conditions hold (in particular $c\nmid b\pm1$ for $l>1$). This example shows why the total incidence, not the maximum resonance, must be counted.
+
+\paragraph{Repeated roots.} Write $s(n)=\prod_{p^a\parallel n}p^{\lfloor a/2\rfloor}$ and $r(n)=n/s(n)$. Thus $n\mid m^2$ iff $r(n)\mid m$. The part $I_0$ of the incidence count with $\operatorname{disc}F=0$ satisfies
+\begin{equation}\label{repeatedI}
+ I_0\ll_\e Q^\e (MC+B),\qquad M=|\mathcal Q|.
+\end{equation}
+Indeed, every such form is $-l(hT+jS)^2$ for $l,h\ge1$, $(h,j)=1$, and has $lh^2\asymp C$, $|lhj|\ll B$. For each form there are at most two triples $(b,d,c)$, since their difference and product are fixed. In a block $H\le h<2H$, we have $l\asymp C/H^2$, $|j|\ll BH/C$. Fix $q$, and write $g=(q,l)$. The root condition is $r(q/g)\mid ht_q+j$. The lattice of pairs $(h,j)$ satisfying this last linear congruence has index $r(q/g)$ in $\mathbb Z^2$. In the indicated rectangle the number of primitive integer pairs in this lattice is
+\[
+ \ll 1+\frac{BH^2}{Cr(q/g)}.
+\]
+For completeness, scale the rectangle to a fixed square and use the two successive minima. If the lattice points have rank at most one, at most two are primitive in $\mathbb Z^2$. If they have rank two, the usual lattice-point bound in terms of successive minima is $O(1/\det)$ for the scaled lattice, by Minkowski's second theorem. This gives the displayed estimate even when a side of the original rectangle is shorter than one. There are $O(C/(gH^2))$ possible multiples $l$ of $g$ in this block whenever the block is nonempty. Summing over $g\mid q$ and dyadic $H\ll\sqrt C$ bounds the count at $q$ by $O_\e(Q^\e(C+Bs(q)/q))$. Finally $\sum_{q\sim Q}s(q)/q\ll\log(2Q)$: use $s(q)\le\sum_{j^2\mid q}j$ and count multiples of $j^2$. This proves \eqref{repeatedI}, including composite levels and nonunit phases. In the critical range it is $O_\e(Q^{5/3+\e})$.
+
+\begin{lemma}\label{pairlevel}
+For two levels $q,q'\in(Q,2Q]$ with arbitrary chosen phases, put $L_0=\operatorname{lcm}(q,q')$. The number $J(q,q')$ of triples from \eqref{pairF} with irreducible $F$ over $\mathbb Q$ and incidences at both levels satisfies
+\begin{equation}\label{pairbound}
+ J(q,q')\ll_\e Q^\e
+ \left(1+\left(\frac{B^3}{L_0}\right)^{2/3}+\frac B{L_0^{1/4}}\right)
+ \left(1+B\sqrt{\frac{s(L_0)}{L_0}}\right).
+\end{equation}
+Here and below a homogeneous quadratic is irreducible if it has no rational projective root.
+\end{lemma}
+\begin{proof}
+Consider the lattice $\mathcal L\subset\mathbb Z^3$ of integral binary quadratics satisfying both root congruences. Each individual evaluation is a surjection to $\mathbb Z/q\mathbb Z$ or $\mathbb Z/q'\mathbb Z$ (the coefficient of $S^2$ is unrestricted). Hence $[\mathbb Z^3:\mathcal L]$ is divisible by both levels and is at least $L_0$. Equality need not hold. Scale the coefficient box $|A|\ll C$, $|B_1|\ll B$, $|C_1|\ll B^2/C$ of forms $AT^2+B_1TS+C_1S^2$ to a bounded ball, taking fixed enlargement constants so that all forms lie in the unit ball. Its volume scaling is comparable to $B^{-3}$. Let $\lambda_1\le\lambda_2\le\lambda_3$ be the successive minima of the scaled lattice and $v$ a shortest nonzero lattice vector in original coordinates. It is primitive in $\mathcal L$ (not necessarily in $\mathbb Z^3$). If the ball contains no nonzero vector there is nothing to count.
+
+The points in the ball lie on lines parallel to $v$. Project orthogonally off the shortest vector in scaled coordinates; the projected lattice has its two successive minima comparable to $\lambda_2,\lambda_3$. To see the lower bounds, lift a projected vector by reducing its component along $v$ to absolute value at most $\lambda_1/2$. Independent projected vectors then lift to independent vectors together with $v$; the definition of the minima gives the lower bound, with a fixed absolute comparison constant. The upper bounds follow by projecting independent vectors achieving the minima. Thus the number of lines meeting the ball is $O((1+1/\lambda_2)(1+1/\lambda_3))$, with a constant enlargement of the ball harmless.
+
+If the points have rank three, $\lambda_3\le1$ and Minkowski's second theorem gives $\lambda_1\lambda_2\lambda_3\gg L_0/B^3$. Since $\lambda_1\le\lambda_2\le\lambda_3$, the number of lines is $O(1+(B^3/L_0)^{2/3})$. If their rank is two, all points lie in the plane spanned by $v$ and an independent vector $v_2$ of length $\lambda_2\le1$, and $\lambda_3>1$. If the resultant of these two binary quadratics is zero, they have a common rational projective root: independent quadratics sharing an irreducible quadratic factor would be proportional. Every form in the plane then has that root, so no irreducible forms are present. Otherwise their nonzero integral resultant is divisible by $L_0$, by the resultant identity at both levels. Its absolute value is $O(B^4\lambda_1^2\lambda_2^2)$. This last bound follows by making the real determinant-one substitution $(T,S)\mapsto(\sqrt{B/C}T,\sqrt{C/B}S)$, which makes all three coefficient bounds comparable to $B$ and leaves the resultant unchanged. Hence $\lambda_2\gg L_0^{1/4}/B$, and the number of lines is $O(1+B/L_0^{1/4})$. In rank one there is only one line. These estimates prove that the first factor in \eqref{pairbound}, without $Q^\e$, bounds the number of lines requiring consideration.
+
+On a line write the integral forms as $F_*+n v$, with $n\in\mathbb Z$; primitivity of $v$ in $\mathcal L$ makes this parametrization exact for lattice points. The discriminant condition for a triple is
+\begin{equation}\label{pellline}
+ z^2=\operatorname{disc}(F_*+n v)+4= A n^2+B_2n+C_2,
+ \qquad |z|\le2B,\quad A=\operatorname{disc}(v).
+\end{equation}
+Choose $F_*$ to be a point in the box; all coefficients, $n$ and $z$ have polynomial size in $Q$. For a given form there are at most two triples. We now count solutions along the lines, including the possible degeneracies.
+
+If $A\ne0$ and $K=B_2^2-4AC_2\ne0$, the equation implies
+\[
+ (2A n+B_2)^2-A(2z)^2=K.
+\]
+It has $O_\e(Q^\e)$ solutions in polynomial height, uniformly in $A,K$ of polynomial size. If $A$ is a square, factor the two linear expressions. Otherwise use the algebraic integer $u+w\sqrt A$ in the quadratic field, where $u=2An+B_2,w=2z$. Its principal ideal has norm $|K|$ and divides $(K)$; unique ideal factorization gives at most $\tau(|K|)^2$ possibilities for that ideal. Two generators differ by a unit. In a real quadratic field, the absolute value of a fundamental unit larger than one is at least the golden ratio (by its integral trace and norm), so there are $O(\log Q)$ choices of units between the polynomial upper and lower bounds on the two nonzero real embeddings. In an imaginary quadratic field there are at most six units. This proves the stated uniform count without fixing the field or requiring $A$ to be squarefree. When $A$ is nonsquare and $K=0$, the equation forces both quantities to vanish, giving at most one point.
+
+Suppose $A$ is a nonzero square and $K=0$. Write $v=k_0 L_1L_2$ with $k_0$ a nonzero integer, and $L_i=h_iT+j_iS$ distinct primitive integral linear factors. Put $\delta_0=h_1j_2-h_2j_1\ne0$. Write $F_*=a_0 L_1^2+b_0 L_1L_2+c_0 L_2^2$ over $\mathbb Q$. Substitution into \eqref{pellline} shows that its discriminant in $n$ vanishes exactly when $\delta_0^2a_0c_0=1$. The two integer evaluations $R_i=F_*(-j_i,h_i)$, constant on the line, then satisfy $R_1R_2=\delta_0^2$. There are $O_\e(Q^\e)$ possible ordered pairs of these signed divisors. They determine the affine line, since the common kernel of the two independent evaluations is the span of $v$. Furthermore, $\operatorname{Res}(v,F_*)=k_0^2R_1R_2=\operatorname{disc}(v)$ is nonzero and divisible by $L_0$. The scaled coefficient bounds give $|\operatorname{disc}(v)|\ll B^2\lambda_1^2$, whence $\lambda_1\gg\sqrt{L_0}/B$. All these exceptional lines therefore contain in total $O_\e(Q^\e(1+B/\sqrt{L_0}))$ points in the ball. This is absorbed by \eqref{pairbound}.
+
+Finally let $A=0$. Write $v=k_0(hT+jS)^2$, with $(h,j)=1$, allowing $h=0$. Irreducibility ensures $R=F_*(-j,h)\ne0$. The coefficient of $n$ in \eqref{pellline} is $-4k_0R$. At each of the two levels $q_i$, the integer $r(q_i/(q_i,k_0))$ divides $ht_{q_i}+j$. By reducing the identity for $h^2 F_*(t_{q_i},1)$ at this root, it also divides $R$. (This reduction remains valid without inverting $h$.) Their least common multiple is $r(L_0/(L_0,k_0))$. It follows that $|k_0R|\ge L_0/s(L_0)$, by comparing prime exponents. Consequently $z$ satisfies a square congruence modulo $m=|4k_0R|\ge L_0/s(L_0)$. For a prime power $p^a\mid m$, the roots of $z^2\equiv C_2\pmod {p^a}$ lie in at most four progressions of modulus at least $p^{\lceil a/2\rceil}$: for the zero target use divisibility by $p^{\lceil a/2\rceil}$, and for valuation $2j<a$ divide by $p^{2j}$ and use the unit square-root bound. The Chinese remainder theorem thus covers all roots by $O_\e(Q^\e)$ progressions of modulus at least $\sqrt m$. As $|z|\ll B$, there are at most $O_\e(Q^\e(1+B\sqrt{s(L_0)/L_0}))$ choices, each determining $n$. This proves \eqref{pairbound} after summing over the lines.
+\end{proof}
+
+\begin{proposition}\label{pairincidence}
+In the above critical range, for completely arbitrary phase selectors,
+\[
+ I\ll_\e Q^{61/25+\e}.
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{repeatedI} it suffices to count irreducible quadratics, since $\operatorname{disc}(F)=(b+d)^2-4$. Discard for the moment the levels with $s(q)>Q^{3/25}$. Their number is $O(Q^{22/25})$, by summing $O(Q/j^2)$ over $j>Q^{3/25}$ with $j^2\mid q$. The incidence bound proved in Theorem~\ref{rigidity}'s argument, namely $I\ll Q^\e(B^2\sqrt M+MB)$ on any subset of $M$ levels, controls these discarded levels by $O_\e(Q^{61/25+\e})$.
+For two remaining levels put $g=(q,q')$. Then $L_0\asymp Q^2/g$ and $s(L_0)\le s(q)s(q')\le Q^{6/25}$. Lemma~\ref{pairlevel} gives
+\[
+ J(q,q')\ll_\e Q^{2/3+3/25+\e}g^{7/6}.
+\]
+Set $G=Q^{14/25}$. For each level, the number of levels sharing a common divisor larger than $G$ is at most $\sum_{h\mid q,\ h>G}2Q/h\ll_\e Q^{11/25+\e}$. For a triple let $m$ be its incidence multiplicity on the remaining levels. The triples with $m\le 2\max_q(1+\#\{q':(q,q')>G\})$ contribute $O_\e(Q^{61/25+\e})$, using the divisor bound for the total number of triples. For every other triple at least $m^2/2$ of the ordered pairs of its incident levels have $g\le G$. Summing \eqref{pairbound} gives
+\[
+ \sum_{\text{other triples}}m^2\ll_\e
+ Q^{8/3+3/25+\e}\sum_{g\le G}g^{-5/6}
+ \ll_\e Q^{72/25+\e}.
+\]
+We used at most $(2Q/g)^2$ pairs with gcd $g$. Cauchy--Schwarz on the triple set of size $O_\e(Q^{2+\e})$ now bounds their incidences by $O_\e(Q^{61/25+\e})$. This counts correlations between levels before estimating the incidence total; it does not assume independence of their phases.
+\end{proof}
+
+\paragraph{A stronger geometric bound using existing spectral inputs.}
+The preceding elementary correlation lemma is also useful for pair-level questions. A better bound for the first moment of the incidences themselves follows by counting hyperbolic orbits. This uses the Kim--Sarnak eigenvalue bound \cite{kimsarnak} and Pascadi's single-level exponential-phase large sieve \cite[Theorem 1.5]{pascadiforum}, in the direction from spectral information to counting. It does not replace either input by a stronger spectral theorem.
+
+\begin{theorem}\label{orbitincidence}
+In the critical range just specified,
+\begin{equation}\label{orbittotal}
+ I\ll_\e Q^{2+7/96+\e}.
+\end{equation}
+In fact the number of incidences at any one level is $O_\e(Q^{1+7/96+\e})$. Without using the single-level phase large sieve, the eigenvalue bound alone gives $I\ll_\e Q^{2+7/32+\e}$. Under Selberg's eigenvalue conjecture the same geometric argument would give $I\ll_\e Q^{2+\e}$.
+\end{theorem}
+\begin{proof}
+Set $y=Q^{-1/3}$, $z=iy$ and $U_t=\begin{pmatrix}1&0\\t&1\end{pmatrix}$ for an integer representative $t=t_q$. Each triple in \eqref{pairF} gives a determinant-one integral matrix
+\[
+ A=\begin{pmatrix}d&c\\ k&b\end{pmatrix}.
+\]
+The root condition is equivalent to preservation of the line generated by $(1,t)$ modulo $q$, or to $A\in\Gamma=U_t\Gamma_0(q)U_t^{-1}$. In fact the lower-left entry of $U_t^{-1} A U_t$ equals $F(t,1)$. In the scale taking $iy$ to $i$, conjugation by $\operatorname{diag}(y^{-1/2},y^{1/2})$ gives entries $d,c/y,ky,b$, all $O(Q)$, since $c\asymp Q^{2/3}$ and $|k|\ll Q^{4/3}$. With the larger truncation $B\le Q^{1+\delta}$ the bound is $O(Q^{1+2\delta})$. The Frobenius norm squared of an element of $\mathrm{SL}_2(\mathbb R)$ equals $2\cosh$ of its displacement of $i$. Thus all the triples counted at $q$ occur among the matrices in $\Gamma$ displacing $z$ by at most $R=2\log T+O(1)$ for $T\asymp Q$ (or $T\asymp Q^{1+2\delta}$). The multiplicity of the map to matrices is one. Passing to $\mathrm{PSL}_2$ changes the count by at most two.
+
+There is a uniform short-orbit count at this point. A matrix of bounded hyperbolic displacement has $|b|,|d|,|c|/y,|k|y=O(1)$. For sufficiently small $y$ this forces $c=0$, $b=d=\pm1$, and then the congruence forces $q\mid k$. Since $qy\gg1$, there are $O(1)$ choices. When $y$ is bounded away from zero all four integral entries are bounded and the same conclusion holds. Thus the orbit count within any fixed radius is $O(1)$, uniformly in the phase and the level.
+
+We give the needed smoothed pretrace argument. Use hyperbolic area measure, and a fixed smooth nonnegative radial bump $\phi$ of integral one supported in a ball of radius one, centered at $z$. Periodize it on $\Gamma\backslash\mathbb H$ to form $v_z$. Unfolding shows $\int v_z=1$, and $\|v_z\|_2^2\ll1$ by the short-orbit count within radius two. Let $B_{R+2}$ be the integral operator of the periodized hyperbolic ball kernel of radius $R+2$. Unfolding both copies of the bump and using the triangle inequality for hyperbolic distances gives
+\[
+ \#\{\gamma\in\Gamma:d(z,\gamma z)\le R\}
+ \le \langle B_{R+2}v_z,v_z\rangle.
+\]
+Use the standard spherical convolution spectral decomposition on the finite-area congruence surface \cite{iwaniecSpectral}. Its nonconstant discrete spectrum is cuspidal, and its continuous spectrum starts at $1/4$. Write $\theta_f=\sqrt{1/4-\lambda_f}$ for the exceptional cuspidal parameters; by Kim--Sarnak, $\theta_f\le\theta_*=7/64$. The ball multiplier for an exceptional parameter $\theta$ is $O((1+R)e^{(1/2+\theta)R})$, and for the regular spectrum it is $O((1+R)e^{R/2})$, uniformly in the imaginary parameter. These estimates follow by integrating the elementary spherical function
+\[
+ (2\pi)^{-1}\int_0^{2\pi}(\cosh r+\sinh r\cos u)^{-1/2+\theta}\,du
+\]
+against $2\pi\sinh r\,dr$. In the regular case take absolute values with $\operatorname{Re}\theta=0$. Splitting near $u=\pi$ bounds the integral by $O((1+r)e^{-(1/2-\operatorname{Re}\theta)r})$ uniformly for $0\le\operatorname{Re}\theta\le\theta_*$. The constant multiplier is the area of the ball, $O(e^R)$. Its contribution is $O(T^2/q)$ since the surface has area at least a constant times $q$. Thus the orbit count is at most
+\begin{equation}\label{orbbase}
+ \ll T^2/q+T\log(2T)\left(1+\sum_{f\ {\rm exc}}T^{2\theta_f}|\langle v_z,f\rangle|^2\right).
+\end{equation}
+This is a geometric estimate; no arithmetic coefficient is present in this argument. Applying $\|v_z\|_2\ll1$ gives the bound with loss $Q^{7/32}$, or no loss if there are no exceptional eigenvalues.
+
+For the improved bound, the exceptional spectral mass at this particular point can be controlled more precisely. Under conjugation back to $\Gamma_0(q)$ and the Fricke involution $w\mapsto-1/(qw)$, $z$ maps to
+\[
+ w_q=\frac tq+\frac{i}{qy}=\frac tq+\frac{i}{N_q},\qquad N_q=qy\asymp Q^{2/3}.
+\]
+The Fricke involution normalizes $\Gamma_0(q)$ and acts unitarily on each Laplace eigenspace. For an exceptional orthonormal cuspidal basis at that level, use the Fourier normalization of \cite[(3.15)]{pascadiforum}:
+\[
+ f(w_q)=N_q^{-1/2}\sum_{n\ne0}\rho_{f\infty}(n) K_{\theta_f}(2\pi |n|/N_q)e(nt/q).
+\]
+We claim that, with $Z_0=c_0Q^{2/3}/\log(2Q)$ and a sufficiently small fixed $c_0>0$,
+\begin{equation}\label{pointmass}
+ \sum_{f\ {\rm exc}} Z_0^{2\theta_f}|f(w_q)|^2\ll_\e Q^\e.
+\end{equation}
+For bounded $Q$ one can replace $Z_0$ by $1$. To see the claim, the published single-level estimate \cite[Theorem 1.5]{pascadiforum} gives, uniformly in a real phase $\alpha$, the bound
+\[
+ \sum_{f\ {\rm exc}} Z_0^{2\theta_f}
+ \left|\sum_{n\sim H}e(n\alpha)\rho_{f\infty}(n)\right|^2
+ \ll_\e Q^\e H
+\]
+for dyadic $1/2\le H\le N_q\log^2(2Q)$ when $Q$ is large. Indeed, $H<q$ in this range and $Z_0\ll q/\sqrt H$, the uniform admissible parameter. Negative $n$ are handled by reflection, which is unitary on the eigenspaces. To insert the $f$-dependent Bessel factor on a dyadic block, extend it to a smooth function of $n/H$ with a fixed cutoff equal to one on $[1,2]$. Its derivatives of orders zero through two are bounded uniformly in $0\le\theta_f\le\theta_*$ by $O((H/N_q)^{-1/4})$ for $H\le N_q$, and by $O(e^{-cH/N_q})$ for $H\ge N_q$ (decreasing a fixed $c>0$ if necessary). These estimates follow from the integral representation of $K_\nu$. Fourier inversion in $n/H$ then bounds the supremum over $f$ of the absolute Fourier transform by the same factor times $O((1+|\xi|)^{-2})$. Minkowski's inequality in the weighted spectral $\ell^2$ norm applies the displayed phase estimate at $\alpha=t/q+\xi/H$ under the integral. The resulting block norm is $O_\e(Q^\e\sqrt H)$ times the indicated Bessel factor. Summing the blocks costs $O_\e(Q^\e\sqrt{N_q})$. The blocks beyond $N_q\log^2(2Q)$ have exponentially small contribution by the same single-level bound with parameter $1$, including its factor $1+H/q$, and the upper bound $Z_0^{\theta_f}\le Z_0^{\theta_*}$. The Fourier normalization now gives \eqref{pointmass} (adjusting $\e$).
+
+The spectral coefficient of the periodized radial bump is the corresponding spherical transform times the conjugate value at the center, by unfolding and the spherical mean identity. This transform is bounded on the exceptional interval by a constant depending only on the fixed bump. Consequently \eqref{pointmass} also bounds $\sum_{f\ {\rm exc}}Z_0^{2\theta_f}|\langle v_z,f\rangle|^2$. It follows from \eqref{orbbase} that the one-level count is
+\[
+ \ll_\e Q^\e\left(\frac{T^2}{q}+T\max\{1,(T/Z_0)^{2\theta_*}\}\right).
+\]
+For $T\asymp Q$ the exceptional factor is $O_\e(Q^{7/96+\e})$, because $T/Z_0\ll Q^{1/3}\log(2Q)$. For the enlarged Poisson truncation it increases by at most $Q^{O(\delta)}$. Summing over at most $2Q$ levels proves \eqref{orbittotal}. All normalizations have been taken with hyperbolic area, not with probability measure on the congruence quotient; this accounts for the constant term $T^2/q$.
+\end{proof}
+
+Inserting \eqref{orbittotal} into \eqref{rigidityGeometric} gives $\mathcal S(X)\ll_\e Q^\e NQ^{1+7/96}$ for $X\asymp Q$, $N\asymp Q^{2/3}$. The same smooth-phase bound follows directly from the already published single-level theorem by increasing its spectral parameter from $Z_0$ to $X$ and using Kim--Sarnak. Thus the improvement here concerns the geometric incidence bound and the independent pair-level counting lemma, not a new smooth-phase large sieve in this range. The full $Q^{2+\e}$ incidence target remains open in this argument; the repeated-root example does not refute it.
+
+\paragraph{Test of arithmetic transference.}
+For clarity consider just prime moduli with $2D<Q$, $P>2Q$, $DP\asymp x$, and the actual dyadic coefficients $\alpha_d=\mu(d)$, $\beta_p=\log p$. Define their residue sums $A_q(r)=\sum_{d\equiv r\bmod q}\alpha_d$, $B_q(s)=\sum_{p\equiv s\bmod q}\beta_p$ (the second sum is over primes), and the unnormalized additive transforms $\widehat A_q(k)=\sum_r A_q(r)e(-kr/q)$ and $\widehat B_q(h)$ similarly. All inputs are units modulo $q$. If $a_q$ is the selected reduced residue, additive completion is exactly
+\begin{align}\label{truecompletion}
+ F_q(a_q)={}&q^{-2}\sum_{k,h\ne0\bmod q}\widehat A_q(k)\widehat B_q(h)
+ S(k,a_q h;q)\notag\\
+ &-\frac{\widehat A_q(0)\widehat B_q(0)}{q^2(q-1)},
+\end{align}
+where $F_q$ is the residue discrepancy centered by the reduced-residue mean and $S$ is the classical Kloosterman sum. To verify the last term, the zero-zero term of the raw count is $(q-1)\widehat A_q(0)\widehat B_q(0)/q^2$, and the other terms with a zero frequency contribute twice the product divided by $q^2$, since $A_q(0)=B_q(0)=0$. Subtract the mean $\widehat A_q(0)\widehat B_q(0)/(q-1)$.
+
+Formula \eqref{truecompletion} does not have the smooth phase coefficients of the incidence theorem: $a_q$ appears inside a Kloosterman argument and both transforms carry the genuine arithmetic weights. An arbitrary weight $u_n$ of length at most $q$ can be expanded as $u_n=\sum_{t\bmod q}c_te(tn/q)$, but Parseval gives only $\sum_t|c_t|\le (\sum_n|u_n|^2)^{1/2}$. Applying separate smooth-phase estimates and the triangle inequality in spectral norm thus permits a power loss $\sqrt H$ for a unit-scale weight of length $H$ (a factor $H$ in the squared norm). There is no proved bound on these transforms making that loss acceptable for the actual signed convolution. In particular we have not transferred the geometric saving to the unshifted sum.
+
+We also tested large values of the actual prime weights directly. For the same prime moduli let
+\[
+ V_q(d,a)=\sum_{p\sim P}\log p\left(\one_{p\equiv a\bar d\bmod q}-\frac1{q-1}\right),\qquad
+ \mathcal V_{\rm inv}=\sum_{q\sim Q,\ q\ \mathrm{prime}}\max_{a\ne0}\sum_{d\sim D}|V_q(d,a)|^2.
+\]
+Cauchy--Schwarz with the actual M\"obius coefficients shows that the near-full-scale linear sum is bounded by $\sqrt{QD\mathcal V_{\rm inv}}$. The sufficient scale is $\mathcal V_{\rm inv}\ll_A DP^2 Q^{-1}(\log x)^{-A}$. This is a different restriction of the variance to a selected inverse interval at the prime scale $P$, not the disproved uniform trimmed estimate at all product scales. Write $B_0=\sum_{p\sim P}\log p$ and let $I_D$ be the residue interval of the $d$-variables of cardinality $D_0\asymp D$. The exact expression at a selected $a$ is
+\begin{align*}
+ \sum_{d\sim D}|V_q(d,a)|^2={}&
+ \sum_{\substack{p,p'\sim P\\p\equiv p'\bmod q}}\log p\log p'\,\one_{a\bar p\in I_D}
+ -\frac{2 B_0}{q-1}\sum_{p\sim P}\log p\,\one_{a\bar p\in I_D}
+ +\frac{D_0 B_0^2}{(q-1)^2}.
+\end{align*}
+The terms $p=p'$ sum over all moduli to $O(DP(\log x)^2)$, by counting integers in $D_0$ residue classes and using $P\gg Q$. They are negligible when $P/Q$ has a fixed-power gap. The remaining terms have $p'-p=hq$, $0<|h|\ll P/Q$, with the extra selector-dependent inverse restriction. Merely bounding the nonnegative pair counts from above by a sieve estimate does not supply the signed cancellation against the two centering terms. Even assuming an optimal full residue variance $O(PQ(\log x)^C)$ at this scale, restriction to the chosen inverse intervals by nonnegativity alone gives that same bound, which is too large when $D=x^{0.47}$, $P=x^{0.53}$, $Q=x^{0.51}$ (exponents $1.04$ and $1.02$, respectively). The optimal full variance at these scales is not assumed as an unconditional theorem. The distribution of the genuine prime large values in the inverse intervals, or cancellation against the M\"obius weights without such a variance bound, is unresolved. In particular neither the orbit count nor the elementary pair-level estimate proves the required unshifted signed estimate.
+
+
 \subsection*{Uniform estimates for an open region of three-factor blocks}
 The following further arithmetic estimate uses the published general-modulus bilinear reciprocal estimate of Bourgain and Garaev \cite[Theorem 3]{bourgainGaraev}. It handles the actual M\"obius and prime variables simultaneously in the presence of a sufficiently long free factor, including cases in which direct floor counting is insufficient. The result holds for arbitrary bounded coefficients on the two short factors, so there is no prime substitution or smoothing assumption on those factors.
 
@@ -862,7 +1027,7 @@ If only the endpoint form of \eqref{hyp} is assumed for every fixed $\theta<1$, 
 \paragraph{The exact unresolved estimate.}
 The two unconditional anchors in Proposition~\ref{anchors} are insufficient for Lemma~\ref{interp}. As a check on the analytic inference alone, the scalar polynomial $F(z)=x z(z-1)(z-2)$ vanishes at $0,1,2$ and obeys the complex envelope of Lemma~\ref{envelope}, but $F'(0)=2x$. This is not an arithmetic counterexample or a surrogate prime sequence; it rules out an interpolation argument using only those bounds. A continuum estimate such as \eqref{hyp}, or estimates at the growing number of nodes of Theorem~\ref{main}, is genuinely needed for this method. The tail in \eqref{tail} includes balanced products $d,m\asymp\sqrt{x}$ once $\theta>1/2$ and $x$ is large. The elementary floor-count treatment of the short factor does not control this region. Theorem~\ref{balanced} handles its prime-power divisor contribution in the derivative at zero for $\theta<12/23$, leaving the long-prime convolution, not the entire balanced real-parameter family. Existing estimates for divisor functions or primes that fix a residue or restrict the moduli cannot automatically supply \eqref{hyp}, whose maximum and sum are unrestricted. See, for instance, the distinctions in \cite{fkm,maynard}. 
 
-The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum and removes the complete-period and suitable large-common-factor parts at the requisite scale. Both the direct untrimmed quadratic target and the previously proposed uniform trimmed quadratic target are false, the latter by Proposition~\ref{mediumload}. The large-load removal lemma is unaffected. The shorter product blocks can be discarded by \eqref{shortblocklinear}; the restricted near-full-scale target \eqref{restrictedtarget} remains unresolved, and the proof of Elliott--Halberstam remains open. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown. Section~\ref{shiftsec} gives a phase-averaged spectral consequence, the refined incidence estimate of Theorem~\ref{rigidity}, and a uniform power-saving estimate for a further open region of actual three-factor blocks. The new spectral result concerns arbitrary selected phases and also treats clustered polynomial-root phases, including exact resonances. None of these estimates supplies a transfer to the unrestricted signed two-factor sum; the absence of a sufficiently long free variable in that sum remains essential. No improvement in the unrestricted prime distribution exponent follows.
+The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum and removes the complete-period and suitable large-common-factor parts at the requisite scale. Both the direct untrimmed quadratic target and the previously proposed uniform trimmed quadratic target are false, the latter by Proposition~\ref{mediumload}. The large-load removal lemma is unaffected. The shorter product blocks can be discarded by \eqref{shortblocklinear}; the restricted near-full-scale target \eqref{restrictedtarget} remains unresolved, and the proof of Elliott--Halberstam remains open. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown. Section~\ref{shiftsec} gives a phase-averaged spectral consequence, the refined incidence estimate of Theorem~\ref{rigidity}, and a uniform power-saving estimate for a further open region of actual three-factor blocks. The new spectral result concerns arbitrary selected phases and also treats clustered polynomial-root phases, including exact resonances. Lemma~\ref{pairlevel}, Proposition~\ref{pairincidence} and Theorem~\ref{orbitincidence} improve the geometric counting problem at short Fourier length; the strongest bound uses the known single-level spectral theorem and does not itself improve that theorem. The exact arithmetic completion \eqref{truecompletion} and the inverse-interval variance expansion identify the unresolved transfer. None of these estimates supplies a transfer to the unrestricted signed two-factor sum; the absence of a sufficiently long free variable in that sum remains essential. No improvement in the unrestricted prime distribution exponent follows.
 
 \paragraph{AI assistance.} This note was developed, written, and internally checked with substantial ChatGPT assistance. It has not undergone independent expert peer review. The listed addresses are contacts only.
 
@@ -883,5 +1048,7 @@ The derivative identity and the complex interpolation ingredients are standard i
 \bibitem{bourgainGaraev} J. Bourgain and M. Z. Garaev, Kloosterman sums in residue rings, \emph{Acta Arith.} 164 (2014), 43--64, Theorem 3. \href{https://doi.org/10.4064/aa164-1-4}{doi:10.4064/aa164-1-4}.
 \bibitem{pascadishift} A. Pascadi, Sums of Kloosterman fractions and applications, preprint, November 2026, Theorem 4.1. \href{https://arxiv.org/abs/2611.34917}{arXiv:2611.34917}.
 \bibitem{pascadiforum} A. Pascadi, Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2+1$, \emph{Forum Math. Pi} 14 (2026), e8, Theorem 1.5. \href{https://doi.org/10.1017/fmp.2026.10025}{doi:10.1017/fmp.2026.10025}.
+\bibitem{kimsarnak} H. H. Kim, Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$, with Appendix 2 by H. H. Kim and P. Sarnak, \emph{J. Amer. Math. Soc.} 16 (2003), 139--183. \href{https://doi.org/10.1090/S0894-0347-02-00410-1}{doi:10.1090/S0894-0347-02-00410-1}.
+\bibitem{iwaniecSpectral} H. Iwaniec, \emph{Spectral Methods of Automorphic Forms}, second edition, Graduate Studies in Mathematics 53, American Mathematical Society, 2002.
 \end{thebibliography}
 \end{document}
