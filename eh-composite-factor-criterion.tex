@@ -22,7 +22,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. No new exponent of distribution for the ordinary primes is claimed.
+A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. The bounds are insufficient for the remaining trimmed dispersion estimate. No new exponent of distribution for the ordinary primes is claimed.
 \end{abstract}
 
 \section{Statement and scope}
@@ -401,7 +401,204 @@ All the nonprincipal characters in this prime-modulus test are primitive. Cauchy
 \[
  \ll R^{-1}\sqrt{(P+R^2)(M+R^2)}\,\norm{\alpha}_2\norm{\beta}_2.
 \]
-For $R\asymp x^\theta$, $P M\asymp x$, this is of size at most $R\sqrt x L$ by elementary norm bounds, not a power saving beyond $\theta=1/2$. The same obstruction arises by expanding a Cauchy--Schwarz square over integer $p$: distinct prime moduli $q,q'$ impose the joint residue $p\equiv a_q\bar m\pmod q$, $p\equiv a_{q'}\bar m'\pmod {q'}$. When the cofactors are units these specify a unique residue modulo $qq'$; the two centered kernels have zero product average over a complete period by the Chinese remainder theorem. But $qq'\asymp R^2>x\ge P$, so the incomplete-period error $O(1)$ per pair is not summable with a useful saving by absolute values. Extending the prime sum to all integer positions in this square has also discarded the specific prime support. To improve on this requires cancellation in the incomplete-period terms, with the residues chosen independently, or another use of the prime support before this extension. Neither the character large sieve nor the prime-reciprocal estimate used for the shorter variable supplies that cancellation. The long variable can extend to $x/y=x^{1-o(1)}$; substituting such a length for $U$ in \eqref{scaled} fails the strict inequalities \eqref{margins}. This is a failure of these bounds, not a lower bound for the genuine discrepancy or an impossibility theorem.
+For $R\asymp x^\theta$, $P M\asymp x$, this is of size at most $R\sqrt x L$ by elementary norm bounds, not a power saving beyond $\theta=1/2$. The same obstruction arises by expanding a Cauchy--Schwarz square over integer $p$: distinct prime moduli $q,q'$ impose the joint residue $p\equiv a_q\bar m\pmod q$, $p\equiv a_{q'}\bar m'\pmod {q'}$. When the cofactors are units these specify a unique residue modulo $qq'$; the two centered kernels have zero product average over a complete period by the Chinese remainder theorem. But $qq'\asymp R^2>x\ge P$, so the incomplete-period error $O(1)$ per pair is not summable with a useful saving by absolute values. Extending the prime sum to all integer positions in this square has also discarded the specific prime support. To improve on this requires cancellation in the incomplete-period terms, with the residues chosen independently, or another use of the prime support before this extension. Neither the character large sieve nor the prime-reciprocal estimate used for the shorter variable supplies enough cancellation. Section~\ref{dispersion} estimates the prime-weighted reciprocal correlations and explains an obstruction to requiring too strong an untrimmed quadratic bound. The long variable can extend to $x/y=x^{1-o(1)}$; substituting such a length for $U$ in \eqref{scaled} fails the strict inequalities \eqref{margins}. This is a failure of these bounds, not a lower bound for the genuine discrepancy or an impossibility theorem.
+
+\section{Long-prime dispersion: reciprocal correlations and large loads}
+\label{dispersion}
+We now keep the genuine prime weights inside the dispersion square. The results in this section are unconditional and uniform in the residue selectors. They isolate several contributions to the long-prime obstruction, but do not bound the entire long-prime discrepancy by $xL^{-A}$.
+
+Let $R\ge2$, $4R\le P\le x$, and $y\le M<R$. Let $\mathcal Q$ be an arbitrary subset of the integers $q\sim R$, and choose independently for each $q\in\mathcal Q$ a reduced residue $a_q$, an endpoint $0\le t_q\le x$, and $|\lambda_q|\le1$. For a fixed interval $I\subseteq[2,M]$ write $w(m)=R_y(m)\one_{m\in I}$. With $p\sim P$ prime, define
+\begin{align*}
+ A_q(p)&=\sum_{m\le M}w(m)\one_{pm\le t_q}\one_{pm\equiv a_q\pmod q},\\
+ C_q(p)&=\frac{1}{\varphi(q)}\sum_{\substack{m\le M\\(m,q)=1}}w(m)\one_{pm\le t_q},\\
+ K_q(p)&=A_q(p)-C_q(p),\qquad B(p)=\sum_{q\in\mathcal Q}\lambda_qK_q(p).
+\end{align*}
+All primes here are coprime to all the moduli. In particular the centering is the coprime mean, not the mean over all residue classes. The actual discrepancy over the dyadic prime block is $\sum_{p\sim P}(\log p)B(p)$. Allowing all these selectors is equivalent to taking the independently maximized discrepancy sum on this block. We use $\sum_{p\sim P}\log p\ll P$ (Chebyshev's estimate) and $L=\log x$ as above. Logarithms of $2x$ may be substituted at bounded $x$.
+
+\subsection{Recombining reciprocal frequencies}
+\begin{theorem}\label{dispersionbound}
+For the choices just specified, for every $\e,A>0$,
+\begin{equation}\label{dispbound}
+ \sum_{p\sim P}(\log p)|B(p)|^2
+ \ll_{\e,A} x^\e\mathcal H(P,R)+PM^2L^{-A},
+ \qquad
+ \mathcal H(P,R)=R^{11/5}P^{4/5}+R^2P^{11/12}+RP^{4/3}.
+\end{equation}
+The bound holds uniformly in the endpoints and moduli, with no primality or factorization assumption on the moduli. The same bound holds when the prime sum is restricted to any fixed subinterval of $(P,2P]$.
+\end{theorem}
+\begin{proof}
+First consider an unweighted rectangle: for each $q$ take any interval of consecutive integers $I_q$ contained in $[1,M]$, and do not impose a moving endpoint inside the prime interval. We may restrict $p$ to any common subinterval $\mathcal P$ of the primes in $(P,2P]$. Put
+\[
+ c_q(j)=q^{-1}\sum_{m\in I_q}e(-jm/q),\quad
+ F(p)=\sum_{q\in\mathcal Q}\lambda_q\sum_{1\le j<q}c_q(j)e(ja_q\bar p/q).
+\]
+Thus $F$ is the progression sum with its zero additive frequency removed. By the finite geometric progression bound, $|c_q(j)|\ll1/\min(j,q-j)$ for $1\le j<q$. Group all nonzero frequencies by the reduced fraction $b/r\equiv ja_q/q\pmod1$. This gives
+\begin{equation}\label{groupfreq}
+ F(p)=\sum_{2\le r\le2R}\sum_{(b,r)=1}\alpha_{r,b}e(b\bar p/r),
+ \qquad \sum_{(b,r)=1}|\alpha_{r,b}|\ll L.
+\end{equation}
+Indeed for $r\mid q$ the sum of absolute coefficient bounds at denominator $r$ is $O((r/q)\log(2r))$. The permutation by the unit $a_q$ does not change it. On summing over $q=kr\sim R$, the sum of $1/k$ over the corresponding dyadic interval is bounded by an absolute constant, also when $r>R$.
+
+We give the denominator calculation explicitly. When two reduced fractions $b/r,b'/r'$ are subtracted, let $g=(r,r')$, $r=gu$, $r'=gv$ with $(u,v)=1$. Their difference has numerator $bv-b'u$ over $guv$. This numerator is coprime to $uv$. Thus the reduced denominator $s$ is $uvh$ for some $h\mid g$, and $s\le4R^2/g$. If $s>1$, the combined phase on every $p\sim P$ is $e(c\bar p/s)$ for a unit $c$ modulo $s$; if $s=1$ it is the constant one. This follows by taking an inverse modulo the least common multiple, which exists since $p>2R$. No coprimality of $r,r'$ is assumed.
+
+We use Baker's averaged estimate \cite[Theorem 2]{baker}, namely
+\begin{equation}\label{baker}
+ \sum_{s\sim S}\max_{(c,s)=1}
+ \left|\sum_{T<p\le2T,(p,s)=1} e(c\bar p/s)\right|
+ \ll_\delta S^\delta(S^{11/10}T^{4/5}+S T^{11/12}),
+ \qquad S^{1/2}\le T\le2S,
+\end{equation}
+and \eqref{fs}. These are estimates over all integer moduli, with an independent maximizing numerator. Both can be used for $\mathcal P$ with weight $\log p$ at the expense of $O(L^2)$: decompose a prefix up to any $X\le2P$ into intervals $(X/2^{j+1},X/2^j]$ and use the triangle inequality, then use partial summation. For \eqref{baker}, if $S^{1/2}\le P\le2S$, the omitted prefix below $2S^{1/2}$ is bounded trivially by $O(S^{3/2})$ after summing moduli, which is dominated by $S^{11/10}P^{4/5}$. For \eqref{fs} all dyadic lengths at least two are admissible if $P\le S^{3/2}$; the bounded prefix contributes $O(S)$, which is also dominated. These arguments give the bounds uniformly for any common prefix, and hence for a common interval, without an unjustified interchange of a variable endpoint and a sum over moduli.
+
+Expand the square of \eqref{groupfreq} under the weighted prime sum. First bound the terms with reduced denominator $s\le2P^{2/3}$ (including $s=1$) absolutely. For such a term $uv\le2P^{2/3}$. For a fixed $g$, the number of possible ordered pairs $(u,v)$ is bounded by the smaller of $(2R/g)^2$ and $O(P^{2/3}\log(2P))$, the latter by summing $\lfloor2P^{2/3}/u\rfloor$. Summing over $g$, split at $R/P^{1/3}$ if this is at least one. The resulting bound for the number of pairs $(r,r')$ is $O(RP^{1/3}L)$; when $R<P^{1/3}$ the trivial $O(R^2)$ gives the same bound. For any such pair, the total absolute coefficient weight is $O(L^2)$ by \eqref{groupfreq}. The prime sum is $O(P)$ trivially. Thus these terms cost $O(RP^{4/3}L^3)$.
+
+For the other terms group $g$ in dyadic intervals $G\le g<2G$ and $s$ in intervals $S<s\le2S$ (a bounded endpoint change is harmless). Necessarily $GS\le4R^2$. For fixed $s$ the number of possible ordered pairs $(r,r')$ with $g$ in its indicated interval and $s=uvh$, $h\mid g$, is at most
+\[
+ \sum_{G\le g<2G}\sum_{h\mid(g,s)}\tau(s/h)\ll G\tau(s)^2.
+\]
+For each pair and fixed $s$ the absolute weights of all numerator pairs producing that $s$ are bounded by $O(L^2)$, again by \eqref{groupfreq}. Therefore their total is bounded by $O(G\tau(s)^2 L^2)$ times the maximal prime sum at denominator $s$. This count permits the full, adversarial choice of $a_q$ and $\lambda_q$.
+
+If $S\ge P/2$, use \eqref{baker}; its lower length condition holds since $S\le4R^2$ and $P\ge4R$. With the divisor bound $\tau(s)\ll_\delta s^\delta$ and the preceding partial summation, the two resulting terms, apart from arbitrary $x^\e$ losses, are at most
+\[
+ GS^{11/10}P^{4/5}\ll R^{11/5}P^{4/5}G^{-1/10},\qquad
+ GS P^{11/12}\ll R^2P^{11/12}.
+\]
+If $S<P/2$ and $S\ge P^{2/3}$ use \eqref{fs} instead. The two terms are bounded by
+\[
+ GS^{13/10}P^{3/5}\ll R^2P^{9/10},\qquad
+ GS^{13/12}P^{5/6}\ll R^2P^{11/12}.
+\]
+Any dyadic block with $S<P^{2/3}$ lies in the already counted small-denominator range. There are $O(L^2)$ dyadic pairs $(G,S)$, and $s\le4R^2\le4x^2$. For any prescribed exponent loss $\e_0>0$, take $\delta<\e_0/100$ in the reciprocal and divisor bounds; their losses and the fixed powers of $L$ together are $O_{\e_0}(x^{\e_0})$. We have proved
+\begin{equation}\label{unroughsquare}
+ \sum_{p\in\mathcal P}(\log p)|F(p)|^2\ll_{\e_0} x^{\e_0}\mathcal H(P,R).
+\end{equation}
+This is cancellation for actual prime weights after recombination of the reciprocal correlations, not an assumption of a prime pair-correlation conjecture.
+
+To replace the zero-frequency centering by the reduced-residue centering, average $F(p)$ over a product of uniform independent reduced residue choices, with all the intervals and $\lambda_q$ fixed. For $p>2R$ the mean of each progression sum is its coprime count divided by $\varphi(q)$. The zero-frequency term is independent of the residue. Hence the centered dual kernel is $F-\mathbb E_a F$. The triangle inequality and averaging in the weighted $\ell^2$ norm preserve \eqref{unroughsquare} up to a constant factor. The same proof works when counting multiples of a fixed $d$ in each $I_q$: omit moduli with $(d,q)>1$ (both terms vanish there), replace $m=dv$, scale the intervals, and replace $a_q$ by $a_q\bar d$. The bounds are uniform in the scale.
+
+Next transfer to the rough cutoff on the cofactor, still in rectangles. Use $V$ and the nonnegative error majorant $U$ from Lemma~\ref{rough}, now as functions of $m$. For every fixed $H$, their supports as linear combinations of multiples involve at most $Y_H=y^{\lceil C_H\ell\rceil+1}=x^{o(1)}$ distinct scales. In the weighted $\ell^2$ norm the contribution of each of $V$ and $U$ is bounded by $O(Y_H x^{\e_0/2}\mathcal H(P,R)^{1/2})$ by the triangle inequality and \eqref{unroughsquare}. The error from $R_y-V$ is bounded pointwise in the dual kernel by the sum over $q$ of the progression count and the coprime mean for $U$. The sum of those counts plus means is at most the absolute dual kernel for $U$ with all coefficients equal to one plus twice the sum of its means. The latter sum is $O_H(ML^{-H})$, since
+\[
+ \sum_{m\le M}U(m)\le M\sum_{\omega(d)=J+1,\ d\mid\prod_{p\le y}p}1/d\le ML^{-H},
+ \qquad \sum_{q\sim R}1/\varphi(q)\ll1.
+\]
+The last bound follows from the totient expansion used above, applied on a dyadic interval. Thus, writing $W_{\mathcal P}=\sum_{p\in\mathcal P}\log p$, the weighted $\ell^2$ norm of the rough rectangular kernel is
+\begin{equation}\label{roughrectangle}
+ \ll_{\e_0,H} Y_H x^{\e_0/2}\mathcal H(P,R)^{1/2}+W_{\mathcal P}^{1/2}ML^{-H}.
+\end{equation}
+This argument uses neither uniform rough-number distribution at scale $M$ for large moduli, nor multiplication of an error mass by the number of moduli.
+
+Finally let the endpoints $t_q$ be arbitrary. Partition $(P,2P]$ into $O(h^{-1})$ consecutive multiplicative intervals $(v,w]$ with $w\le(1+h)v$, where $h=L^{-K}$, $K$ a fixed constant to be chosen. On a prime interval use the rectangle cut at $m\le t_q/w$; the difference from the true endpoint is bounded by progression and mean counts in the interval between the two cutoffs $t_q/w,t_q/v$, intersected with $I$. Its integer length is $O(hM+1)$, even if either cutoff exceeds $M$, by applying the same inequality to $\min(M,t_q/w)$ and $\min(M,t_q/v)$. The sum of its means is $O(hM+1)$; the centered part is covered by \eqref{roughrectangle} with coefficients one. Apply \eqref{roughrectangle} to these two rectangles and sum the squared norms over the disjoint prime intervals. Using $\sum_{\mathcal P}W_{\mathcal P}\ll P$, we obtain
+\[
+ \ll h^{-1}Y_H^2 x^{\e_0}\mathcal H(P,R)+P(ML^{-H}+hM+1)^2.
+\]
+For the required $A$, take $H,K>A+3$. Since $M\ge y$ exceeds every fixed power of $L$, the last term is $O(PM^2L^{-A})$. For the required $\e$, take $\e_0=\e/4$; $h^{-1}Y_H^2=x^{o(1)}$ is $O_{\e,A}(x^{\e/2})$. Enlarging constants at bounded $x$ proves \eqref{dispbound} with the stated epsilon. The same partition works on any subinterval of the prime interval.
+\end{proof}
+
+\paragraph{Testing reciprocity before dispersion.}
+For the uncut rectangle in \eqref{groupfreq}, choose $1\le b<r$. Since $(p,r)=1$, the elementary reciprocity identity is
+\[
+ e(b\bar p/r)=e(-b\bar r/p)e(b/(pr)).
+\]
+Dropping the last factor incurs a pointwise error $O(RL/P)$ in $F(p)$, by its grouped coefficient bound. Its contribution to the original weighted linear sum is $O(RL)$ and its weighted squared norm is $O(R^2L^2/P)$. The same conclusion holds for the reduced-residue-centered uncut kernel by averaging. Thus the reciprocity-first switch to a variable prime denominator is legitimate at the requisite linear scale. However, simply expanding the resulting square and using the same identity in reverse recovers exactly the reciprocal differences with denominators $s$ counted above, up to the controlled phase errors. This switch alone does not supply extra cancellation between distinct reciprocal terms. In particular we have not obtained a suitable average over the variable prime denominator with these adversarial coefficients.
+
+As a consequence of \eqref{dispbound}, Cauchy--Schwarz, with the \emph{actual} prime weights, gives
+\begin{equation}\label{linearresult}
+ \left|\sum_{p\sim P}(\log p)B(p)\right|
+ \ll_{\e,A}x^\e\big(R^{11/10}P^{9/10}+RP^{23/24}+R^{1/2}P^{7/6}\big)+PM L^{-A}.
+\end{equation}
+Here we used \eqref{dispbound} with $2A$ and decreased its epsilon. In the long-prime range with $R\ge x^{1/2-o(1)}$, $P\le x$, $P/R\ge x^\eta$ for fixed $\eta>0$, and $M/R$ having a fixed-power saving, \eqref{dispbound} is a power-saving estimate relative to the trivial $PR^2$ bound. The term $RP^{4/3}$ is then dominated by $R^2P^{11/12}$ since $R\ge P^{5/12}$ for large $x$. But for $R=x^\theta$, $P=x^\pi$, $\pi>\theta>1/2$, the first linear exponent $11\theta/10+9\pi/10$ is strictly greater than one. Thus \eqref{linearresult} does not prove the desired distribution theorem, even when $PM\asymp x$. At $\theta=0.51$, $\pi=0.60$, the two main linear exponents are $1.101$ and $1.085$; the two earlier first-moment reciprocal exponents from \eqref{fs} are $1.023$ and $1.0525$. The latter estimate is also insufficient there. Summing dyadic blocks (at most a fixed power of $L$ of them) and choosing smaller epsilon losses cannot reverse a fixed positive exponent deficit.
+
+For comparison, the unbalanced-convolution results of Fouvry and Radziwi\l\l\ \cite[Corollary 1.1]{fr} give genuine distribution estimates beyond $1/2$ for a common residue (for instance the exponent $17/33$ in their short-factor range). Their uniformity in the common residue does not permit it to depend independently on each modulus. Maynard's uniform-residue result \cite{maynard} imposes factorization restrictions on the moduli. Neither of these changes the quantifiers in \eqref{dispbound} or provides the missing unrestricted tail estimate. The present reciprocal argument uses the published exponential-sum estimates; it does not improve them.
+
+\subsection{The complete-period term and the shared-factor part}
+Here we give a more precise location of the missing cancellation in a rectangular block (the intervals $I_q\subseteq[2,M]$ are now allowed to depend on $q$). Use $w_q(m)=R_y(m)\one_{m\in I_q}$, and define $A_q,C_q,K_q$ without the moving cutoffs. Extend $K_q$ to all units modulo $q$ by the same formula. For $q,q'\sim R$ write $g=(q,q')$, $l=[q,q']$, and put
+\[
+ \mathcal C(q,q')=\frac1{\varphi(l)}\sum_{b\bmod l,(b,l)=1}K_q(b)\overline{K_{q'}(b)}.
+\]
+For a fixed common prime subinterval $\mathcal P\subseteq(P,2P]$, let $W=\sum_{p\in\mathcal P}\log p$. The weighted square has the exact decomposition
+\begin{align}\label{incomplete}
+ \sum_{p\in\mathcal P}(\log p)|B(p)|^2
+ &=W\sum_{q,q'\in\mathcal Q}\lambda_q\bar\lambda_{q'}\mathcal C(q,q')+\mathcal I,\\
+ \mathcal I&=\sum_{q,q'\in\mathcal Q}\lambda_q\bar\lambda_{q'}
+ \left(\sum_{p\in\mathcal P}(\log p)K_q(p)\overline{K_{q'}(p)}-W\mathcal C(q,q')\right).\nonumber
+\end{align}
+In particular, the reference complete-period average is over units. The residual $\mathcal I$ measures the actual prime-weighted deviation from that average; it is not the unweighted integer counting error in a CRT class.
+
+\begin{proposition}\label{period}
+For every $A>0$, under the rectangular hypotheses,
+\begin{equation}\label{periodbound}
+ \sum_{q,q'\in\mathcal Q}|\mathcal C(q,q')|\ll_A M^2L^{-A}.
+\end{equation}
+Moreover, for every real $G\ge1$,
+\begin{align}\label{gcdlarge}
+ &\sum_{\substack{q,q'\in\mathcal Q\\(q,q')\ge G}}\sum_{p\in\mathcal P}(\log p)|K_q(p)K_{q'}(p)|\\
+ &\hspace{8mm}\ll L^3\left(\frac{PM^2}{G}+PM+\frac{R^2M^2}{G^2}+\frac{R^2M}{G}\right).\nonumber
+\end{align}
+In particular all pairs with $(q,q')\ge L^{A+5}\max(1,R/\sqrt P,R^2/(PM))$ contribute $O_A(PM^2L^{-A})$ to the actual quadratic expansion. Both bounds are uniform in the intervals and the residue selectors.
+\end{proposition}
+\begin{proof}
+For $g\mid q$ let $N_q(c;g)$ count the $m\in I_q$ that are rough, coprime to $q$, and congruent to the unit $c$ modulo $g$, and let $N_q$ count all rough $m\in I_q$ coprime to $q$. A uniform unit modulo $l$ is, conditional on its residue $b$ modulo $g$, a pair of independent uniform lifts to the units modulo $q,q'$. This follows from the generalized Chinese remainder theorem and surjectivity of reduction on unit groups. The conditional mean of $K_q$ equals
+\[
+ \frac{\varphi(g)}{\varphi(q)}\left(N_q(a_q\bar b;g)-N_q/\varphi(g)\right).
+\]
+Consequently for $(q,q')=1$ the complete covariance is zero, and for general $g$ the absolute covariance is bounded, by Cauchy--Schwarz in $b$, by
+\[
+ \frac{\varphi(g)^2}{\varphi(q)\varphi(q')}
+ \left(\frac1{\varphi(g)}\sum_c|N_q(c;g)-N_q/\varphi(g)|^2\right)^{1/2}
+ \left(\frac1{\varphi(g)}\sum_c|N_{q'}(c;g)-N_{q'}/\varphi(g)|^2\right)^{1/2}.
+\]
+Here and below $c$ runs over units modulo $g$. We have $N_q(c;g)\le M/g+1$, $N_q\le M$, and subtracting a mean only decreases a sum of squares. Since $q/\varphi(q)\ll L$ for $q\le2x$ by the totient expansion, this bounds the covariance by $O(L^2(M^2+Mg)/R^2)$. The number of pairs with gcd exactly $g$ is at most $(2R/g)^2$. Summing over $g>L^D$ for any fixed $D$ therefore costs $O(L^2(M^2L^{-D}+ML))$.
+
+For $g\le L^D$ we need equidistribution of the rough cofactor only for logarithmic moduli. For every fixed $D,H>0$, uniformly in such $g$, every interval $I_q\subseteq[2,M]$, and every unit $c$, the number of rough $m\in I_q$ in the class $c$ differs from its unit average by $O_{D,H}(ML^{-H})$. To see this, write $m=ap$ with $p$ the largest prime factor, using $p$ once; this gives a unique pair for each $m>1$. For each rough $a\le M/y$, the prime $p>y$ lies in an interval with upper endpoint at most $M/a$ and lower endpoint constrained by $p\ge P^+(a)$ (put $P^+(1)=1$). Also $(a,g)=1$ since $y>L^D$. Apply the classical Siegel--Walfisz theorem \cite[Corollaries 11.19--11.20]{mv} to this prime interval, with the residue multiplied by $a^{-1}$. For any fixed $H'$, the error from the unit mean is $O_{D,H'}((M/a)L^{-H'})$: all nonempty prime endpoints can be taken at least $y$, $\log y\ge L^{1/2}$ for large $x$, and $g\le(\log y)^{2D}$. Differences of endpoints and the largest-prime lower cutoff are harmless, since one can use the prefix immediately before that cutoff. The harmonic sum over $a$ costs at most $O(L)$, proving the claim. Removing cofactors not coprime to $q$ deletes at most $\sum_{p\mid q,p>y}M/p\ll ML/y$, which is negligible to every fixed logarithmic order. Thus $N_q(c;g)-N_q/\varphi(g)=O_{D,H}(ML^{-H})$. The preceding covariance formula bounds the small-$g$ sum by $O_{D,H}(M^2L^{D+2-2H})$. Take $D>A+4$ and then $H$ large. Since $M\ge y$, the $ML^3$ term is also $O_A(M^2L^{-A})$. This proves \eqref{periodbound}.
+
+For \eqref{gcdlarge}, for fixed $q,q'$ and a pair of unit cofactors $m,m'$, the joint congruence on $p$ is compatible only if $a_q\bar m\equiv a_{q'}\bar m'\pmod g$. For each $m$ there are at most $M/g+1$ choices for $m'$ even without roughness. A compatible pair specifies one residue class modulo $l=qq'/g$. There are at most $P/l+1$ integers in that class in the prime interval. Thus, bounding prime weights by $O(L)$,
+\[
+ \sum_{p\in\mathcal P}(\log p)A_q(p)A_{q'}(p)\ll L(M^2/g+M)(Pg/R^2+1).
+\]
+Also $C_q\ll LM/R$, and $\sum_{p\in\mathcal P}(\log p)A_q(p)\ll L M(P/R+1)\ll L PM/R$. The three terms involving at least one center in the expansion of $(A_q+C_q)(A_{q'}+C_{q'})$ cost at most $O(L^2 PM^2/R^2)$ for each pair. Sum these bounds over $g\ge G$ using at most $(2R/g)^2$ pairs for each $g$. The convergent tail bounds for $\sum g^{-2},\sum g^{-3}$ and the harmonic bound for $\sum g^{-1}$ give \eqref{gcdlarge}, with the displayed extra logarithmic allowance. Substitution of the specified $G$ proves the last assertion, again using $M\ge y$ to absorb $PM L^3$.
+\end{proof}
+
+The complete-period contribution in \eqref{incomplete} is thus negligible at the desired quadratic scale, and so are the indicated large-common-factor pairs even in the actual prime sum. The argument treats common factors without discarding them or postulating independence of the residues. The prime-weighted incomplete-period contribution from the remaining pairs has not been bounded at that scale. The arithmetic estimate \eqref{dispbound} is an upper bound on the full quadratic sum, hence also an upper bound on $|\mathcal I|$ after adding $O_A(PM^2L^{-A})$, but its powers are insufficient. The following obstruction shows that the untrimmed quadratic goal is in fact too strong in part of the relevant range.
+
+\subsection{Large loads: obstruction and uniform removal}
+\begin{theorem}\label{trim}
+In the setting defining $B(p)$ (with moving endpoints), one may more generally take $w$ to be the indicator of any fixed subset $\mathcal M\subseteq[1,M]$. Assume only $p>M$ for the primes considered, $M<R$, and $pm\le t_q\le x$ in the incidence counts. Let $N=|\mathcal Q|\ge1$, $D_x=\max_{1\le d\le x}\tau(d)$, and
+\[
+ d(p)=\#\{q\in\mathcal Q:A_q(p)>0\},\quad
+ T=M\sqrt{2ND_x},\quad
+ \mathcal S=\{p\sim P:d(p)\ge T\}.
+\]
+Then, uniformly in all choices,
+\begin{equation}\label{trimlinear}
+ \sum_{p\in\mathcal S}d(p)\le2N,\qquad
+ \sum_{p\in\mathcal S}(\log p)|B(p)|\ll R L.
+\end{equation}
+In particular all these large-load primes may be removed from the linear dual sum for each dyadic long-prime block at a negligible cost after summing the blocks. On the other hand, for every fixed $1/2<\theta<1$, there are admissible genuine rough-cofactor blocks and residue selectors with $R\asymp x^\theta$, $P\asymp x/y$, $M\asymp y$, such that
+\begin{equation}\label{obstruct}
+ \sum_{p\sim P}(\log p)|B(p)|^2\gg R^2L,\qquad PM^2=x^{1+o(1)}.
+\end{equation}
+Therefore the untrimmed uniform estimate $O(PM^2)$, let alone $O_A(PM^2L^{-A})$, is false in this range. This is an obstruction for the actual prime-weighted kernel, not a replacement sequence and not a counterexample to Elliott--Halberstam.
+\end{theorem}
+\begin{proof}
+Because $M<q$, each incidence has exactly one possible cofactor. Distinct primes $p,p'>M$ sharing an incident modulus have cofactors $m,m'\le M$ with $pm\equiv p'm'\pmod q$. The two products cannot be equal: otherwise the prime $p$ divides $m'$, impossible. The nonzero difference has absolute value at most $x$ by the endpoints, and has at most $D_x$ positive divisors. Summing over the at most $M^2$ cofactor pairs bounds the number of shared moduli for each pair of distinct primes by $M^2D_x$. This elementary count is of the same type as the difference-divisor argument in Gallagher's larger sieve \cite{gallagher}; it does not use a new sieve estimate.
+
+Let $k=|\mathcal S|$, $s=\sum_{p\in\mathcal S}d(p)$, and $e_q$ count the incident primes in $\mathcal S$ for modulus $q$. Then $s\ge kT$ and
+\[
+ s^2/N\le\sum_q e_q^2\le s+k(k-1)M^2D_x\le s+s^2/(2N).
+\]
+If $s=0$ the assertion is immediate; otherwise $s\le2N$ and $k\le2N/T$. Since $|B(p)|\le d(p)+M\sum_{q\sim R}1/\varphi(q)\le d(p)+O(M)$, and $T\ge M$, the second bound in \eqref{trimlinear} follows. Primes with no possible incidence beyond $x$ have zero kernel there, and the prime weights in the stated blocks are $O(L)$. If $N=0$, all sums vanish. The proof permits composite moduli and all independent endpoints. The divisor maximum satisfies $D_x\ll_\e x^\e$ for every $\e>0$, so the threshold is $M\sqrt N\,x^{o(1)}$ up to an absolute factor. If the threshold exceeds $N$ the removed set is simply empty.
+
+For the obstruction choose a prime $m_0\in(y,2y]$ and set $M=2y$, $P=x/(8y)$; existence of $m_0$ and a prime $p_0\in(P,2P]$ follows from Bertrand's postulate for sufficiently large $x$. Use the full set of rough $m\in(y,2y]$ as cofactors. All these products with $p\sim P$ are at most $x$. Take $R=x^\theta/2$, let $\mathcal Q$ consist of the $q\sim R$ coprime to $m_0$, put $a_q=p_0m_0\bmod q$, $\lambda_q=1$, and $t_q=x$. These are reduced residues since $p_0>2R$ for large $x$. We have $N\asymp R$, and $A_q(p_0)=1$ for every such $q$, hence $B(p_0)\ge N-O(M)\gg R$. Its actual prime weight is $\log p_0\asymp L$. This proves \eqref{obstruct}, since $PM^2=xy/2$. The ratio of the lower bound to $PM^2$ grows by a power of $x$ for every stated $\theta$. Furthermore $d(p_0)=N\ge T$ for sufficiently large $x$, since $M=x^{o(1)}$ and $D_x=x^{o(1)}$. The constructed concentration is one of the contributions removed by \eqref{trimlinear}.
+\end{proof}
+
+In Theorem~\ref{balanced}'s range the long-prime convolution has $p>U=x^u>x^\theta$ and cofactor $m\le x/U$. In the modulus blocks above the logarithmically reduced Bombieri--Vinogradov range, for large $x$ we have $p>M$, $M<R$, $P\ge4R$ after dyadic partition with fixed margins. For the modulus blocks in the Bombieri--Vinogradov range, \eqref{lambdaJ} already gives the desired estimate for $J_U$ from that theorem for $\Lambda$. The linear contribution from the large-load sets in the other blocks can be bounded by \eqref{trimlinear} and summed: there are $O(L^2)$ prime and cofactor blocks, and the sum of dyadic $R$ up to $Q$ is $O(Q)$. Thus it costs $O(QL^3)\ll_{A,\theta}xL^{-A}$ for every fixed $A$. All sets removed depend on the arbitrary residue selectors and endpoints; the uniform estimate is precisely what makes this removal legitimate inside the maximal norm.
+
+\paragraph{Remaining dispersion target.}
+After the above removal, a sufficient quadratic target for each long-prime block is
+\[
+ \sum_{p\sim P,\ p\notin\mathcal S}(\log p)|B(p)|^2\ll_A PM^2L^{-A}
+\]
+(with arbitrary savings, and fixed margins as in Theorem~\ref{balanced}); Cauchy--Schwarz and summation of the $O(L^3)$ dyadic blocks would then give the needed bound for $J_U$. This target is not established. The spike obstruction rules out the corresponding \emph{untrimmed} target, not this trimmed one. For rectangular kernels, Proposition~\ref{period} identifies the complete-period term and the large-common-factor part of the untrimmed expansion as already small. Both the complete reference bound (with $W$ replaced by the weight of the retained primes) and the absolute large-common-factor bound remain valid after trimming. However, the trimming depends on the selectors: a bound for signed exponential sums over all primes cannot automatically be transferred to that prime subset. The discarded quadratic mass need not be small just because its linear contribution is small. Nor does restricting the existing upper bound \eqref{dispbound} to the smaller prime set improve its exponents. To prove the remaining trimmed estimate, one would need additional signed cancellation among the small-common-factor incomplete correlations, or a direct linear estimate that avoids this square. No such estimate sufficient for Elliott--Halberstam is proved here. In particular the results in this section do not change the level of distribution obtained for the complete primes.
 
 \section{Passage to primes and the remaining gap}
 \paragraph{Prime powers and the required centering.}
@@ -414,11 +611,11 @@ If only the endpoint form of \eqref{hyp} is assumed for every fixed $\theta<1$, 
 \paragraph{The exact unresolved estimate.}
 The two unconditional anchors in Proposition~\ref{anchors} are insufficient for Lemma~\ref{interp}. As a check on the analytic inference alone, the scalar polynomial $F(z)=x z(z-1)(z-2)$ vanishes at $0,1,2$ and obeys the complex envelope of Lemma~\ref{envelope}, but $F'(0)=2x$. This is not an arithmetic counterexample or a surrogate prime sequence; it rules out an interpolation argument using only those bounds. A continuum estimate such as \eqref{hyp}, or estimates at the growing number of nodes of Theorem~\ref{main}, is genuinely needed for this method. The tail in \eqref{tail} includes balanced products $d,m\asymp\sqrt{x}$ once $\theta>1/2$ and $x$ is large. The elementary floor-count treatment of the short factor does not control this region. Theorem~\ref{balanced} handles its prime-power divisor contribution in the derivative at zero for $\theta<12/23$, leaving the long-prime convolution, not the entire balanced real-parameter family. Existing estimates for divisor functions or primes that fix a residue or restrict the moduli cannot automatically supply \eqref{hyp}, whose maximum and sum are unrestricted. See, for instance, the distinctions in \cite{fkm,maynard}. 
 
-The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck is the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown.
+The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum, removes the complete-period and suitable large-common-factor parts at the requisite scale, and shows why the most direct uniform untrimmed quadratic target is false. Its large-load removal repairs that particular obstruction in the linear sum; the requisite estimate for the retained primes is still unknown. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown.
 
 \paragraph{AI assistance.} This note was developed, written, and internally checked with substantial ChatGPT assistance. It has not undergone independent expert peer review. The listed addresses are contacts only.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{banks} W. D. Banks, D. R. Heath-Brown and I. E. Shparlinski, On the average value of divisor sums in arithmetic progressions, \emph{Int. Math. Res. Not.} 2005 (2005), no. 1, 1--25. \href{https://doi.org/10.1155/IMRN.2005.1}{doi:10.1155/IMRN.2005.1}.
 \bibitem{heath} D. R. Heath-Brown, The divisor function $d_3(n)$ in arithmetic progressions, \emph{Acta Arith.} 47 (1986), 29--56. \href{https://doi.org/10.4064/aa-47-1-29-56}{doi:10.4064/aa-47-1-29-56}.
 \bibitem{fkm} E. Fouvry, E. Kowalski and P. Michel, On the exponent of distribution of the ternary divisor function, \emph{Mathematika} 61 (2015), 121--144. \href{https://arxiv.org/abs/1304.3199}{arXiv:1304.3199}.
@@ -427,5 +624,10 @@ The derivative identity and the complex interpolation ingredients are standard i
 \bibitem{nguyen} D. T. Nguyen, Generalized divisor functions in arithmetic progressions: I, \emph{J. Number Theory} 227 (2021), 30--93. \href{https://doi.org/10.1016/j.jnt.2021.03.021}{doi:10.1016/j.jnt.2021.03.021}.
 \bibitem{mastro} D. Mastrostefano, A lower bound for the variance of generalized divisor functions in arithmetic progressions, \emph{Ramanujan J.} 57 (2022), 623--695. \href{https://doi.org/10.1007/s11139-020-00374-8}{doi:10.1007/s11139-020-00374-8}.
 \bibitem{fs} É. Fouvry and I. E. Shparlinski, On a ternary quadratic form over primes, \emph{Acta Arith.} 150 (2011), 285--314, Theorem 5. \href{https://www.imo.universite-paris-saclay.fr/~etienne.fouvry/Fou-Shpar-Ternary-form.pdf}{Author's manuscript}.
+
+\bibitem{baker} R. C. Baker, Kloosterman sums with prime variable, \emph{Acta Arith.} 156 (2012), 351--372, Theorem 2. \href{https://doi.org/10.4064/aa156-4-4}{doi:10.4064/aa156-4-4}.
+\bibitem{fr} \`E. Fouvry and M. Radziwi\l\l, Level of distribution of unbalanced convolutions, \emph{Ann. Sci. \`Ec. Norm. Sup\'er.} (4) 55 (2022), 537--568. \href{https://doi.org/10.24033/asens.2501}{doi:10.24033/asens.2501}; \href{https://arxiv.org/abs/1811.08672}{arXiv:1811.08672}.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007, Corollaries 11.19--11.20.
+\bibitem{gallagher} P. X. Gallagher, A larger sieve, \emph{Acta Arith.} 18 (1971), 77--81. \href{https://doi.org/10.4064/aa-18-1-77-81}{doi:10.4064/aa-18-1-77-81}.
 \end{thebibliography}
 \end{document}
