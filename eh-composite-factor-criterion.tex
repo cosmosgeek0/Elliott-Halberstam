@@ -18,11 +18,11 @@
 \newcommand{\e}{\varepsilon}
 \title{A finite-parameter composite-factor criterion for Elliott--Halberstam}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
-\date{December 2026 (integrated phase-averaging revision)}
+\date{December 2026 (integrated phase-rigidity revision)}
 \begin{document}
 \maketitle
 \begin{abstract}
-A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. We also disprove the proposed uniform trimmed quadratic estimate by spreading medium-sized incidence loads across genuine primes in shorter product blocks. Those blocks can be discarded at the final linear scale; the trimmed estimate restricted to the remaining near-full-scale blocks is not proved or disproved here. A further section gives a multiplicative phase-averaging consequence of a recent level-averaged spectral theorem and a uniform power-saving estimate for an open region of genuine three-factor blocks. Neither controls the remaining two-factor prime problem. No new exponent of distribution for the ordinary primes is claimed.
+A derivative of the generalized divisor function detects the actual von Mangoldt weight. We use this identity to give a sufficient condition for Elliott--Halberstam involving only nonnegative weights on composite integers, with a real parameter bounded away from zero. A short-factor part and a rough-number cutoff are controlled unconditionally for all fixed modulus exponents below one, with a separate maximizing reduced residue and endpoint for each modulus. A finite interpolation argument in the full maximal-discrepancy norm transfers arbitrary logarithmic savings from a real-parameter average, or from $O_A(\log\log x)$ sample values, to the genuine prime weights. Two positive integer parameter values admit unconditional estimates beyond the square-root range by classical binary and ternary divisor estimates. These isolated estimates do not provide the required parameter average. We test the reverse implication and then prove an additional unconditional estimate for the actual von Mangoldt divisor convolution truncated at $x^u$ for some $u>\theta$, uniformly over all moduli up to $x^\theta$ with $\theta<12/23$. This uses an averaged prime-reciprocal estimate and explicit treatment of shared factors and prime powers. In the range above one half the prime problem reduces to a single long prime factor with a short rough cofactor. We give a uniform prime-weighted reciprocal-correlation bound for this tail, a bound for the complete-period covariance, and a large-load obstruction to an untrimmed quadratic dispersion argument, together with a uniform linear-cost removal lemma. We also disprove the proposed uniform trimmed quadratic estimate by spreading medium-sized incidence loads across genuine primes in shorter product blocks. Those blocks can be discarded at the final linear scale; the trimmed estimate restricted to the remaining near-full-scale blocks is not proved or disproved here. Further results give a multiplicative phase-averaging estimate, a refinement of the total spectral resonance count for arbitrary and polynomial-root phase selectors, and a power-saving estimate for an open region of genuine three-factor blocks. The phase rigidity argument treats exact quadratic resonances by proportionality classes. None controls the remaining signed two-factor prime problem. No new exponent of distribution for the ordinary primes is claimed.
 \end{abstract}
 
 \section{Statement and scope}
@@ -647,7 +647,7 @@ For rectangular kernels, Proposition~\ref{period} identifies the complete-period
 
 \section{Multiplicative phase averaging and a further three-factor estimate}
 \label{shiftsec}
-We leave the uniform quadratic dispersion target, which has been disproved above. The following are two separate unconditional estimates: the first concerns phase averaging in a recent spectral large sieve, and the second a region of the genuine three-factor Vaughan convolution. Neither yields an improved level of distribution for the primes. In particular, the first is not asserted to transfer automatically to the unaveraged prime sum.
+We leave the uniform quadratic dispersion target, which has been disproved above. The following unconditional estimates concern phase averaging and phase rigidity in a recent spectral large sieve, and a region of the genuine three-factor Vaughan convolution. None yields an improved level of distribution for the primes. In particular, the first is not asserted to transfer automatically to the unaveraged prime sum.
 
 \subsection*{A level-dependent phase family}
 Let $q\in(Q,2Q]$ run through all integers, choose independently $(a_q,q)=1$, and take an integer $1\le H\le Q$. Set
@@ -695,6 +695,99 @@ In particular, Lemma~\ref{shiftroot}, the divisor bound for $c\ll NX/Q$, and $w_
 We have relabelled the arbitrary small exponent in the cited theorem. This is a consequence of its published counting criterion; we make no claim of priority for the spectral inequality itself. The Fourier coefficients $\rho_{f\infty}(n)$ and the exceptional parameter $\theta_f$ are normalized as in that theorem.
 
 The arithmetic transfer is not automatic. If one inserts a multiplier $r$ into both sides of $dp\equiv a_q\pmod q$, a completion in a free variable $v$ has phase $e(hra_q\overline{rdp}/q)=e(ha_q\overline{dp}/q)$ for unit $r,d,p$. The new phase disappears. Likewise, if one tries to shift a prime variable by a ratio of two distinct smaller primes while preserving the product, the support of the prime variable is lost. Thus \eqref{shiftSpectral} applies to a family with independent shifts, not by itself to the original selected residue. An actual amplification must produce the requisite independence before completion and preserve the signed arithmetic weights. We do not have such a transfer.
+
+\subsection*{Rigidity of level-dependent phase selectors}
+The maximum counting criterion in \cite[Theorem 4.1]{pascadishift} can be overly restrictive when a few geometric frequencies have large incidence. We return to the total incidence sum in its proof. In this subsection the smoothing function is fixed, not allowed to have a growing derivative parameter. All bounds refer to the same Fourier normalization as \eqref{shiftSpectral}.
+
+\begin{theorem}\label{rigidity}
+Let $Q,N,X\ge2$, $U=2+QNX$, $\varnothing\ne\mathcal Q\subset(Q,2Q]\cap\mathbb Z$, and $M=|\mathcal Q|$. Select one arbitrary residue $t_q\pmod q$ for each $q\in\mathcal Q$. Write
+\[
+ \mathcal S(X)=\sum_{q\in\mathcal Q}\sum_{\lambda_f<1/4}^{\Gamma_0(q)}
+ X^{2\theta_f}\left|\sum_n\Psi(n/N)e(t_qn/q)\rho_{f\infty}(n)\right|^2,
+\]
+where $\Psi\in C_c^\infty((0,\infty))$ is fixed. For each $\e>0$,
+\begin{equation}\label{rigidityArbitrary}
+ \mathcal S(X)\ll_{\Psi,\e}U^\e N\bigl(M(1+N/Q)+X\sqrt M\bigr).
+\end{equation}
+More generally, suppose $\mathcal Q$ is partitioned into $J$ subsets $\mathcal Q_j$ and that there exist nonzero integer polynomials $G_j$ of degree at most $k$ and coefficient height at most $U^C$, where $k,C$ are fixed. Suppose that for each $q\in\mathcal Q_j$ there exists $e_q\mid q$ with $1\le e_q\le Y$ such that
+\[
+ q/e_q\mid G_j(t_q).
+\]
+Here $Y\ge1$ and the root condition is independent of the representative of $t_q$. Then
+\begin{equation}\label{rigidityStructured}
+ \mathcal S(X)\ll_{\Psi,k,C,\e}U^\e N\bigl(M(1+N/Q)+XJY\bigr).
+\end{equation}
+No squarefreeness, coprimality condition on $t_q$, or restriction on the prime factors of $q$ is required.
+\end{theorem}
+
+\begin{proof}
+Apply \cite[Lemma 2.10]{pascadishift} separately at each level with coefficients $\Psi(n/N)e(t_qn/q)$. Besides a term $\ll_{\Psi,\e} U^\e MN(1+N/Q)$, this bounds $\mathcal S(X)$ by the sum of absolute values of the geometric expressions. We use its Poisson summation argument, but retain the total incidence rather than maximizing it. In detail, let $\Phi$ be the fixed nonnegative smooth test function in that lemma, and put
+\[
+ F_z(u,v)=\Psi(u)\overline{\Psi(v)}\Phi(z\sqrt{uv}).
+\]
+Expanding the Kloosterman sum modulo $cq$ gives a sum over $r,s\pmod{cq}$ with $rs\equiv1\pmod{cq}$, with phases $(r+ct_q)m/(cq)$ and $(s-ct_q)n/(cq)$. Two-dimensional Poisson summation replaces the sum over $m,n$ by the Fourier transform of $F_{NX/(cq)}$, with factor $N^2/(cq)$ and frequencies $-Nb/(cq),-Nd/(cq)$. The condition on the new frequencies is
+\[
+ (b-ct_q)(d+ct_q)\equiv1\pmod{cq}.
+\]
+The supports force $cq\asymp NX$; hence $c\asymp NX/Q$. Uniform Fourier decay for $NX/(cq)$ in a fixed compact positive interval gives the following bound for the geometric side, for any $B\ge2$:
+\begin{equation}\label{rigidityGeometric}
+ \ll_{\Psi,B}\frac{N}{X}\sum_{q\in\mathcal Q}\sum_{c\asymp NX/Q}
+ \sum_{\substack{b,d\in\mathbb Z\\(b-ct_q)(d+ct_q)\equiv1\pmod{cq}}}
+ \left(1+\frac{|b|}{X}\right)^{-B}\left(1+\frac{|d|}{X}\right)^{-B}.
+\end{equation}
+The comparison constants for $c$ depend only on the fixed cutoffs; $c$ is a positive integer. If the interval contains no positive integer the geometric sum is zero. Otherwise the number of possible $c$ is $O(NX/Q)$.
+
+Fix a small $\delta>0$. Dropping the congruence and summing the decaying weights outside $\max(|b|,|d|)\le X^{1+\delta}$ bounds that tail by
+\[
+ O_{\Psi,B}\bigl(MN^2Q^{-1} X^{2-\delta(B-1)}\bigr).
+\]
+Choosing $B>1+2/\delta$ absorbs this into the baseline. For $b\equiv\pm1\pmod c$, each $b$ determines at most one residue for $d\pmod{cq}$, since the displayed inverse congruence requires $b-ct_q$ to be a unit modulo $cq$. The sum of a weight $(1+|n|/X)^{-B}$ in a fixed residue modulo $v$ is $O_B(1+X/v)$. Therefore these terms contribute at most
+\[
+ \ll_\Psi \frac{N}{X}M\frac{NX}{Q}
+ (1+Q/N)(1+1/N)\ll_\Psi MN(1+N/Q).
+\]
+In particular the terms $bd=1$ have been removed. All remaining triples have $c\mid bd-1$, $bd\ne1$, $|b|,|d|\le X^{1+\delta}$, and $c\asymp NX/Q$, with $b\not\equiv\pm1\pmod c$. Denote this finite set by $\mathcal T$. Its size satisfies
+\begin{equation}\label{rigidityTripleCount}
+ |\mathcal T|\ll_\eta U^\eta X^{2+2\delta}\qquad(\eta>0),
+\end{equation}
+by first choosing $b,d$ and then a divisor $c$ of the nonzero integer $bd-1$. For every triple define the integral quadratic
+\[
+ F(T)=-cT^2+(b-d)T+(bd-1)/c.
+\]
+The original congruence is exactly $q\mid F(t_q)$. In particular, \eqref{rigidityGeometric}, apart from the already controlled terms, is at most a constant times $N/X$ times the total incidence
+\begin{equation}\label{rigidityIncidence}
+ I=\sum_{(b,d,c)\in\mathcal T}\#\{q\in\mathcal Q:q\mid F(t_q)\}.
+\end{equation}
+All coefficients of $F$ have size $U^{O(1)}$ for, say, $0<\delta<1$.
+
+Consider a group $\mathcal Q_j$. When $R=\operatorname{Res}(F,G_j)\ne0$, the integral resultant identity expresses $R$ as an integral polynomial combination of $F,G_j$. Consequently every incidence in this group implies $q/e_q\mid R$. The degree and height hypotheses give $|R|\le U^{O_{k,C}(1)}$ by the determinant formula for the resultant. The number of such levels is at most
+\[
+ \sum_{1\le e\le Y}\tau(|R|)\ll_{k,C,\eta} Y U^\eta.
+\]
+This also covers constant nonzero $G_j$. It does not require the reductions of the polynomials to be primitive modulo any prime.
+
+For zero resultant we use the particular discriminant identity
+\[
+ (b-d)^2+4(bd-1)=(b+d)^2-4.
+\]
+For an integer $z$, the number $z^2-4$ is a rational square only for $z=\pm2$: a rational square that is an integer is an integer square, and the integer equation $(z-h)(z+h)=4$ has only $z=\pm2,h=0$. Thus $F$ is either irreducible over $\mathbb Q$ or has a repeated rational root. In the first case a zero resultant forces the primitive quadratic associated to $F$ to divide $G_j$ over $\mathbb Q$. In the second case its primitive linear root factor divides $G_j$. In either case there are $O_k(1)$ possibilities for the primitive quadratic associated to $F$, normalized with negative leading coefficient; in the repeated-root case the quadratic is proportional to the square of that linear factor.
+
+Fix such a primitive quadratic $F_0(T)=A_0T^2+B_0T+C_0$. The leading and constant coefficients are nonzero, the latter because $bd\ne1$. We have $F=lF_0$ with $l$ a positive integer (by primitivity). Thus
+\[
+ c=-lA_0,\qquad b-d=lB_0,\qquad bd-1=-l^2A_0C_0.
+\]
+The last relation forces $l\ll X^{1+\delta}$, with an absolute implied constant, and the difference and product determine at most two pairs $(b,d)$ for each $l$. Consequently there are $O_k(X^{1+\delta})$ resonant triples per group. Counting all levels of that group for each such triple costs at most $O_k(X^{1+\delta}|\mathcal Q_j|)$ incidences. Summing over the groups, the nonresonant and resonant bounds give
+\[
+ I\ll_{k,C,\eta} U^{2\eta}JY X^{2+2\delta}+O_k(MX^{1+\delta}).
+\]
+After multiplication by $N/X$, choose $\eta,\delta$ sufficiently small in terms of $\e$, and absorb the last term into $U^\e MN$. This proves \eqref{rigidityStructured}.
+
+For \eqref{rigidityArbitrary}, use the same truncated triple set $\mathcal T$, and let $T_0=\lceil\sqrt M\rceil$. Greedily choose a triple whose quadratic has incidences with at least $T_0$ as yet unassigned levels. Take all these levels as a group and remove them from the unassigned set. Each chosen quadratic has degree two, height $U^{O(1)}$, and satisfies the root condition with $Y=1$. There are at most $M/T_0$ groups. The previous counting argument on these groups bounds their total incidences by $\ll_\eta U^{2\eta}(M/T_0)X^{2+2\delta}+O(MX^{1+\delta})$. At termination every triple has fewer than $T_0$ remaining incidences. By \eqref{rigidityTripleCount} these add at most $O_\eta(U^\eta T_0 X^{2+2\delta})$. Since $M/T_0+T_0\ll\sqrt M$, multiplication by $N/X$ and the same choice of small exponents prove \eqref{rigidityArbitrary}.
+\end{proof}
+
+Theorem~\ref{rigidity} yields the natural bound $\mathcal S(X)\ll_\e U^\e MN(1+N/Q)$ for arbitrary selectors when $X\le\sqrt M(1+N/Q)$, and for the polynomial groups when $XJY\le M(1+N/Q)$. In particular the structured range for $M\asymp Q$, $J=Y=1$ includes $X\asymp Q+N$, even for a polynomial having a resonant quadratic factor. This refines the geometric-side incidence argument of \cite[Theorem 4.1 and Example 4.3]{pascadishift}, which treats the example $t_q^2+1\equiv0\pmod q$. It is important that the rare exactly resonant triples are counted rather than estimated by the worst incidence multiplicity for every triple. For a comparison with an earlier single-level result, \cite[Theorem 1.5]{pascadiforum}, with Fourier index multiplier one, supplies the uniform range $X\ll\max(\sqrt N,Q/\sqrt N)$; taking the denominator $q$ itself in its rational-approximation condition also supplies $X\ll\max(N,Q)/Q$ for $t_q/q$. Smooth weights follow by partial summation. At $M\asymp Q$, $N=Q^{3/2}$ these guaranteed ranges give $X\ll Q^{3/4}$, whereas \eqref{rigidityArbitrary} gives $X\asymp Q$. This comparison is with these cited guarantees, not a claim of an optimal range or of priority over every other spectral estimate.
+
+The advance concerns a smooth Fourier sequence with one linear phase per level. It neither proves that simultaneous maximizing residues of the prime problem satisfy a small polynomial-family cover, nor supplies a completion of their signed two-factor block with the required Fourier length. For $N\le Q$ the arbitrary-selector range need not improve the earlier single-level guarantee. In particular, a large Fourier length after completing modulo a product of two moduli cannot be used with the level of just one factor without proving an additional separation of phases and coefficients. These limitations prevent any conclusion here about a larger exponent of distribution for the primes.
 
 \subsection*{Uniform estimates for an open region of three-factor blocks}
 The following further arithmetic estimate uses the published general-modulus bilinear reciprocal estimate of Bourgain and Garaev \cite[Theorem 3]{bourgainGaraev}. It handles the actual M\"obius and prime variables simultaneously in the presence of a sufficiently long free factor, including cases in which direct floor counting is insufficient. The result holds for arbitrary bounded coefficients on the two short factors, so there is no prime substitution or smoothing assumption on those factors.
@@ -769,7 +862,7 @@ If only the endpoint form of \eqref{hyp} is assumed for every fixed $\theta<1$, 
 \paragraph{The exact unresolved estimate.}
 The two unconditional anchors in Proposition~\ref{anchors} are insufficient for Lemma~\ref{interp}. As a check on the analytic inference alone, the scalar polynomial $F(z)=x z(z-1)(z-2)$ vanishes at $0,1,2$ and obeys the complex envelope of Lemma~\ref{envelope}, but $F'(0)=2x$. This is not an arithmetic counterexample or a surrogate prime sequence; it rules out an interpolation argument using only those bounds. A continuum estimate such as \eqref{hyp}, or estimates at the growing number of nodes of Theorem~\ref{main}, is genuinely needed for this method. The tail in \eqref{tail} includes balanced products $d,m\asymp\sqrt{x}$ once $\theta>1/2$ and $x$ is large. The elementary floor-count treatment of the short factor does not control this region. Theorem~\ref{balanced} handles its prime-power divisor contribution in the derivative at zero for $\theta<12/23$, leaving the long-prime convolution, not the entire balanced real-parameter family. Existing estimates for divisor functions or primes that fix a residue or restrict the moduli cannot automatically supply \eqref{hyp}, whose maximum and sum are unrestricted. See, for instance, the distinctions in \cite{fkm,maynard}. 
 
-The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum and removes the complete-period and suitable large-common-factor parts at the requisite scale. Both the direct untrimmed quadratic target and the previously proposed uniform trimmed quadratic target are false, the latter by Proposition~\ref{mediumload}. The large-load removal lemma is unaffected. The shorter product blocks can be discarded by \eqref{shortblocklinear}; the restricted near-full-scale target \eqref{restrictedtarget} remains unresolved, and the proof of Elliott--Halberstam remains open. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown. Section~\ref{shiftsec} gives a phase-averaged spectral consequence and a uniform power-saving estimate for a further open region of actual three-factor blocks. Neither supplies a transfer to the unrestricted signed two-factor sum; the absence of a sufficiently long free variable in that sum is essential.
+The derivative identity and the complex interpolation ingredients are standard in themselves. The result proved here is their explicit combination with the uniform roughness and short-factor removal, quantitative transfer in the maximal seminorm, and the two unconditional integer-parameter estimates. Generalized divisor functions in progressions have a substantial literature (e.g. \cite{nguyen,mastro}), including variance estimates that average rather than maximize over residues. We do not claim priority for the constituent techniques, an exhaustive novelty check, or a solution of Elliott--Halberstam. The additional result uses the published Fouvry--Shparlinski estimate, not a new Kloosterman-sum bound. Its particular combination with the maximal rough convolution and the exact prime identity is given in full above; no priority claim is made. The immediate bottleneck remains the adversarial-residue long-prime convolution in Theorem~\ref{balanced}. Section~\ref{dispersion} gives a quantitative bound for its actual prime-weighted quadratic sum and removes the complete-period and suitable large-common-factor parts at the requisite scale. Both the direct untrimmed quadratic target and the previously proposed uniform trimmed quadratic target are false, the latter by Proposition~\ref{mediumload}. The large-load removal lemma is unaffected. The shorter product blocks can be discarded by \eqref{shortblocklinear}; the restricted near-full-scale target \eqref{restrictedtarget} remains unresolved, and the proof of Elliott--Halberstam remains open. These arguments use published reciprocal-sum estimates and an elementary difference-divisor count, without claiming priority for them. An estimate for the real-parameter family would also suffice, but the reverse implication remains unknown. Section~\ref{shiftsec} gives a phase-averaged spectral consequence, the refined incidence estimate of Theorem~\ref{rigidity}, and a uniform power-saving estimate for a further open region of actual three-factor blocks. The new spectral result concerns arbitrary selected phases and also treats clustered polynomial-root phases, including exact resonances. None of these estimates supplies a transfer to the unrestricted signed two-factor sum; the absence of a sufficiently long free variable in that sum remains essential. No improvement in the unrestricted prime distribution exponent follows.
 
 \paragraph{AI assistance.} This note was developed, written, and internally checked with substantial ChatGPT assistance. It has not undergone independent expert peer review. The listed addresses are contacts only.
 
@@ -789,5 +882,6 @@ The derivative identity and the complex interpolation ingredients are standard i
 \bibitem{gallagher} P. X. Gallagher, A larger sieve, \emph{Acta Arith.} 18 (1971), 77--81. \href{https://doi.org/10.4064/aa-18-1-77-81}{doi:10.4064/aa-18-1-77-81}.
 \bibitem{bourgainGaraev} J. Bourgain and M. Z. Garaev, Kloosterman sums in residue rings, \emph{Acta Arith.} 164 (2014), 43--64, Theorem 3. \href{https://doi.org/10.4064/aa164-1-4}{doi:10.4064/aa164-1-4}.
 \bibitem{pascadishift} A. Pascadi, Sums of Kloosterman fractions and applications, preprint, November 2026, Theorem 4.1. \href{https://arxiv.org/abs/2611.34917}{arXiv:2611.34917}.
+\bibitem{pascadiforum} A. Pascadi, Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2+1$, \emph{Forum Math. Pi} 14 (2026), e8, Theorem 1.5. \href{https://doi.org/10.1017/fmp.2026.10025}{doi:10.1017/fmp.2026.10025}.
 \end{thebibliography}
 \end{document}
